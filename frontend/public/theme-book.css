@@ -970,3 +970,6 @@ html[data-book] #ws-trades>.ws-header{position:relative;z-index:4}
 @media(min-width:1180px){
   html[data-book] .cal-head .cal-title{flex-direction:row!important;align-items:center!important;justify-content:space-between;flex:0 0 calc((100% - var(--gut))/2);min-width:0}
 }
+/* Performance: no rules above or below the four headline numbers */
+html[data-book] #wsPerfBody .ws-kpis{border-top:0!important;border-bottom:0!important}
+html[data-book] #wsPerfBody .ws-kpis+*{border-top:0!important}
