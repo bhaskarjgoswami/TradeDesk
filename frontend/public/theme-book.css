@@ -1012,3 +1012,16 @@ html[data-book] .settings-legal button:hover{color:var(--ink)}
 html[data-book] .cal-panel .cal-padd+.cal-prows{margin-top:18px}
 html[data-book] .cal-panel .cal-review-btn{border:1px solid rgba(47,42,20,.35)!important;background:transparent!important;color:var(--note-ink)!important;border-radius:999px!important;padding:3px 10px!important}
 html[data-book] .cal-panel .cal-review-btn:hover{background:rgba(47,42,20,.85)!important;color:var(--note)!important}
+/* Day note: Net P&L, Win rate and Average R share one row, numbers on one baseline */
+html[data-book] .cal-panel .cal-ptop{align-items:end;margin-bottom:20px}
+html[data-book] .cal-panel .cal-ptop .cal-pnet{font-size:30px!important;line-height:1!important;margin:0}
+html[data-book] .cal-panel .cal-ptop .cal-pnet small{font-size:15px}
+html[data-book] .cal-panel .cal-ptop b{font-size:20px!important;line-height:1!important;margin-bottom:6px}
+html[data-book] .cal-panel .cal-ptop .cal-plabel{display:block;margin:6px 0 0!important}
+/* Day note trades table: headers line up with their values */
+html[data-book] .cal-panel .cal-ptable{table-layout:fixed}
+html[data-book] .cal-panel .cal-ptable th:nth-child(1),html[data-book] .cal-panel .cal-ptable td:nth-child(1){width:38%;padding-left:13px!important;text-align:left}
+html[data-book] .cal-panel .cal-ptable th:nth-child(2),html[data-book] .cal-panel .cal-ptable td:nth-child(2){width:26%;text-align:left}
+html[data-book] .cal-panel .cal-ptable th:nth-child(3),html[data-book] .cal-panel .cal-ptable td:nth-child(3){width:18%;text-align:right!important}
+html[data-book] .cal-panel .cal-ptable th:nth-child(4),html[data-book] .cal-panel .cal-ptable td:nth-child(4){width:18%;text-align:right!important}
+html[data-book] .cal-panel .cal-ptable th{letter-spacing:.08em!important}
