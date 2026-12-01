@@ -5,3 +5,12 @@ qml_scanner
 **/__pycache__
 **/*.pyc
 **/dist
+# local-only data and secrets: never upload
+.env
+**/.env
+**/.env.*
+*.db
+images
+sessions.json
+graphify-out
+website
