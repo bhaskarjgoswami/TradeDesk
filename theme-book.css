@@ -1024,3 +1024,9 @@ html[data-book] .cal-panel .cal-ptable th:nth-child(2),html[data-book] .cal-pane
 html[data-book] .cal-panel .cal-ptable th:nth-child(3),html[data-book] .cal-panel .cal-ptable td:nth-child(3){width:18%;text-align:right!important}
 html[data-book] .cal-panel .cal-ptable th:nth-child(4),html[data-book] .cal-panel .cal-ptable td:nth-child(4){width:18%;text-align:right!important}
 html[data-book] .cal-panel .cal-ptable th{letter-spacing:.08em!important}
+@media(min-width:1180px){
+  /* Trade view: Edit trade and Previous / Next sit at the top right of the right page */
+  html[data-book] #ws-tradeview>.td-head{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}
+  html[data-book] #ws-tradeview>.td-head>.ws-actions{margin-left:auto;flex-wrap:nowrap}
+  html[data-book] #ws-tradeview>.tf-grid{--tf-off:250px}
+}
