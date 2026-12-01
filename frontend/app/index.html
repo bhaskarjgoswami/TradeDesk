@@ -1498,13 +1498,13 @@ let routineLoading=null;
 function loadRoutine(){return routineLoading||(routineLoading=loadRoutineNow().finally(()=>{routineLoading=null;}));}
 async function loadRoutineNow(){try{const response=await fetch('/api/routine');if(!response.ok)throw Error();routineState=await response.json();routineAfterReset();renderRoutinePanel();return true;}catch{if(!routineState)$('#routineOpen .rt-label').textContent='Pre-Market Routine';return false;}}
 function routineChanged(){$('#routineStatus').textContent='Unsaved changes';}
-function readRoutineEditor(){if(!routineDraft||!$('#routineEnabled'))return;routineDraft.enabled=$('#routineEnabled').checked;routineDraft.showAll=$('#routineAll').checked;routineDraft.autoHide=$('#routineHide').checked;routineDraft.popup=$('#routinePopup').checked;routineDraft.resetTime=$('#routineReset').value;
+function readRoutineEditor(){if(!routineDraft||!$('#routineEnabled'))return;routineDraft.enabled=$('#routineEnabled').checked;routineDraft.resetTime=$('#routineReset').value;
   $$('#routineSteps .rs-row').forEach((row,i)=>{routineDraft.steps[i].title=row.querySelector('.rs-title').value.trim();});  // icon + link live in the draft (set from the tile popover)
 }
 function renderRoutineEditor(){const el=$('#routineEditor');if($('#routineEnabled')&&routineDraft)return;
   if(!routineState){el.innerHTML='<p>Could not load your routine.</p><button type="button" class="btn" id="retryRoutine">Retry</button>';$('#retryRoutine').onclick=async()=>{if(await loadRoutine())renderRoutineEditor();};return;}
   if(!routineDraft){routineDraft=clonePlan(routineState.settings);routineRevision=routineState.revision;}
-  el.innerHTML=`<div class="set-label">Pre-Market Routine</div><div class="routine-switches"><label><input type="checkbox" id="routineEnabled" ${routineDraft.enabled?'checked':''}>Enable pre-market panel</label><label><input type="checkbox" id="routineAll" ${routineDraft.showAll?'checked':''}>Show on all pages</label><label><input type="checkbox" id="routineHide" ${routineDraft.autoHide?'checked':''}>Auto-hide after completion</label><label><input type="checkbox" id="routinePopup" ${routineDraft.popup?'checked':''}>Open as a popup when the app starts</label></div>
+  el.innerHTML=`<div class="set-label">Pre-Market Routine</div><div class="routine-switches"><label><input type="checkbox" id="routineEnabled" ${routineDraft.enabled?'checked':''}>Enable pre-market panel</label></div>
   <div class="routine-editor-top"><label class="muted" for="routineReset">Daily reset time (UTC)</label><div><input class="routine-reset" type="time" id="routineReset" value="${esc(routineDraft.resetTime)}" required></div><p class="routine-foot">Checklist progress resets each day at this time. Progress is saved in your journal.</p>
   <div class="plan-settings-actions" style="margin-top:28px"><b>Pre-Market Steps</b><span class="routine-foot">Customize your checklist. Reorder steps to match your flow.</span><button type="button" class="btn ghost" id="routineResetDefaults">Reset to default</button></div>
   <div id="routineSteps" class="routine-step-list"></div><button type="button" class="btn ghost" id="routineAdd">+ Add step (${routineDraft.steps.length} / 6 used)</button>
@@ -1560,7 +1560,7 @@ function routineTilePopover(anchor,i){document.querySelector('.rs-pop')?.remove(
   pop.querySelector('.rs-pop-med')?.addEventListener('change',e=>{readRoutineEditor();step.meditation=e.target.value;routineChanged();close();renderRoutineSteps();});
 }
 async function saveRoutine(){if(routineBusy)return;readRoutineEditor();routineBusy=true;$('#routineEditor').querySelectorAll('input,select,button').forEach(input=>input.disabled=true);$('#routineStatus').textContent='Saving…';
-  try{const response=await fetch('/api/routine',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({settings:routineDraft,revision:routineRevision})});const result=await response.json();if(!response.ok)throw Error(result.error||'Could not save routine');routineState=result;routineRevision=result.revision;routineDraft=clonePlan(result.settings);const popupOn=result.settings.popup===true;renderRoutinePanel();$('#routineStatus').textContent=popupOn?'Routine saved. Open it with Pre-Market Routine or use Preview to see it now.':'Routine saved. Use Preview to see it now.';}
+  try{const response=await fetch('/api/routine',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({settings:routineDraft,revision:routineRevision})});const result=await response.json();if(!response.ok)throw Error(result.error||'Could not save routine');routineState=result;routineRevision=result.revision;routineDraft=clonePlan(result.settings);renderRoutinePanel();$('#routineStatus').textContent='Routine saved. Open it with Pre-Market Routine or use Preview to see it now.';}
   catch(error){$('#routineStatus').textContent=error.message||'Could not save. Your edits are still here.';}
   finally{routineBusy=false;$('#routineEditor').querySelectorAll('input,select,button').forEach(input=>input.disabled=false);renderRoutineSteps();}
 }
@@ -1672,14 +1672,12 @@ function routineResetLocal(utc){const [h,m]=String(utc||'00:00').split(':').map(
 // The trade plan step completes by itself when all its items are ticked: a progress ring sits where the checkbox would be.
 function routinePlanRing(step,isDone){const keys=routinePlanKeys(step),done=new Set(routineState.planChecked||[]),n=keys.filter(k=>done.has(k)).length,t=keys.length,C=2*Math.PI*9,frac=t?n/t:0;
   return `<span class="rp-ring${isDone?' done':''}" role="img" aria-label="${n} of ${t} plan items checked. Completes when all are ticked." title="Completes when all plan items are ticked">${isDone?'':`<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="rp-ring-track" cx="12" cy="12" r="9"/><circle class="rp-ring-fill" cx="12" cy="12" r="9" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-frac)}"/></svg>`}</span>`;}
-function routinePopupDismissed(){try{return localStorage.getItem('tj_routine_popup');}catch{return null;}}
 function renderRoutinePanel(){const el=$('#routinePanel');if(!routineState){el.hidden=true;return;}const {settings,period,checked}=routineState,complete=settings.steps.every(step=>checked.includes(step.id));if(complete)window.tdTrack?.('routine_completed');
   [$('#routineOpen'),$('#routineMobileOpen')].forEach(button=>{button.querySelector('.rt-label').textContent='Pre-Market Routine';button.title=`${checked.length} of ${settings.steps.length} steps complete`;});
-  // Popup mode opens only from the routine button or Preview, never automatically on login.
-  // settings.popup only decides whether it opens by itself; opening it from the button or Preview always uses the two-column view.
-  const auto=settings.popup===true,dismissed=routineHiddenPeriod===period||(auto&&routinePopupDismissed()===period);
-  const visible=routineForced||(!auto&&settings.enabled&&!dismissed&&!(complete&&settings.autoHide)&&(settings.showAll||view==='journal'||view==='month'));el.hidden=!visible;
-  const popup=auto||routineForced;
+  // The routine is always the two-column view and opens only from the Pre-Market Routine button or Preview,
+  // never automatically on login. The old docked side panel floated over the journal and is retired.
+  const visible=routineForced;el.hidden=!visible;
+  const popup=true;
   el.classList.toggle('popup',popup);$('#routineBackdrop').hidden=!(visible&&popup);if(popup){el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');}else{el.removeAttribute('role');el.removeAttribute('aria-modal');}$('#routineOpen').setAttribute('aria-expanded',String(visible));if(!visible)return;
   el.innerHTML=`<div class="routine-panel-head"><b id="routineHeading">Pre-Market Routine</b><button type="button" id="routineClose" aria-label="Close pre-market routine" title="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>${settings.steps.map(step=>`<div class="routine-item ${step.action==='preferences'?'rp-plan-step':''}">${step.action==='preferences'?routinePlanRing(step,checked.includes(step.id)):`<input id="routine_check_${step.id}" class="rp-check" type="checkbox" data-complete-step="${step.id}" aria-label="${esc(routineStepTitle(step))}" ${checked.includes(step.id)?'checked':''}>`}${routineTile(step.icon,"routine-icon")}<div style="flex:1">${step.action==='preferences'?`<span class="rp-plan-title"><span>${esc(routineStepTitle(step))}</span><small class="rp-plan-sub">${routinePlanSub(step)}</small>${checked.includes(step.id)?'<i class="rp-done">Done</i>':''}</span>`:`<label for="routine_check_${step.id}"><span>${esc(routineStepTitle(step))}</span></label>`}${step.action==='preferences'?routinePlanChecklist(step):step.action!=='none'?`<button type="button" data-routine-action="${step.action}" data-step="${step.id}">${step.action==='journal'?'Open journal':step.action==='focus'?(popup?'Start meditation':'Open meditation'):step.action==='news'?'Open news':'Open performance'}</button>`:''}</div></div>`).join('')}<p class="routine-foot"><span>${popup?'':complete?'All steps complete. ':`${checked.length} of ${settings.steps.length} complete. `}</span>Resets daily at <span translate="no">${esc(routineResetLocal(settings.resetTime))}</span>.</p><div id="routinePanelStatus" role="status" aria-live="polite"></div>`;
   el.classList.toggle('rp-fs',popup);
@@ -1723,8 +1721,7 @@ $('#routineOpen').onclick=async()=>{
   if(routineOpening)return;
   // Routine switched off (or empty): take the trader to Trading Edge > Pre-Market Routine to set it up.
   if(routineEmpty()){routineGoSetup();return;}
-  // A docked side panel counts as closed here, so the button upgrades it to the two-column view.
-  const wasHidden=$('#routinePanel').hidden||!$('#routinePanel').classList.contains('popup');
+  const wasHidden=$('#routinePanel').hidden;
   // Boot already loaded the routine. Opening and closing must not wait for the API.
   if(routineState){routineForced=wasHidden;if(!wasHidden)routineHiddenPeriod=routineState.period;renderRoutinePanel();if(wasHidden&&await loadRoutine()&&routineForced)routineQuietSync();return;}
   routineOpening=true;
