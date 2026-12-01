@@ -3,6 +3,8 @@
 // reviews one trade at a time. Reviews are stored in trade.review (JSON), the same
 // shape the trade form and Performance breakdowns already use.
 const TL_TAB_IDS={all:'tlTabAll',review:'tlTabReview',week:'tlTabWeek'};
+// Review buttons open the trade's edit page, titled Add Journal.
+function tlOpenJournal(id){const t=allTrades.find(x=>x.id===id);if(!t)return;window.tfNextHeading='Add Journal';openTradePage(t);}
 const TL={tab:'all',weekOffset:0,q:'',dir:'',result:'',sort:'date',desc:true,limit:50,reviewIdx:0,skipped:new Set(),busy:false};
 const TL_QUALITY=['A+','A','B','C','F'];
 const TL_EMO_IN=['Calm','Confident','Anxious','FOMO','Frustrated','Tired'];
@@ -27,7 +29,7 @@ window.tradesToReviewCount=()=>(typeof allTrades==='undefined'?0:allTrades.filte
 window.renderTradesList=function(){if(TD.busy)return;const root=$('#ws-trades');if(!root)return;
   const queue=allTrades.filter(tlNeedsReview).length;
   root.innerHTML=`<header class="ws-header"><div><span class="ws-eyebrow">Your trades</span><h1>Trades</h1><p class="ws-subtitle">Find any trade, and review the ones you haven't looked at yet.</p></div><div class="tl-head-actions">${wsBtn('Import trades','import',true)}${wsBtn('Export CSV','export',true)}<button type="button" class="btn" id="tlAdd">+ Add trade</button></div></header>
-  <div class="tl-tabs" role="tablist" aria-label="Trades views"><button type="button" role="tab" id="tlTabAll" aria-selected="${TL.tab==='all'}" aria-controls="tlPanel" data-tl-tab="all">All trades <span class="tl-n">${allTrades.length}</span></button><button type="button" role="tab" id="tlTabReview" aria-selected="${TL.tab==='review'}" aria-controls="tlPanel" data-tl-tab="review">To review <span class="tl-n ${queue?'on':''}">${queue}</span></button><button type="button" role="tab" id="tlTabWeek" aria-selected="${TL.tab==='week'}" aria-controls="tlPanel" data-tl-tab="week">Weekly review</button></div>
+  <div class="tl-tabs" role="tablist" aria-label="Trades views"><button type="button" role="tab" id="tlTabAll" aria-selected="${TL.tab==='all'}" aria-controls="tlPanel" data-tl-tab="all">All trades <span class="tl-n">${allTrades.length}</span></button><button type="button" role="tab" id="tlTabWeek" aria-selected="${TL.tab==='week'}" aria-controls="tlPanel" data-tl-tab="week">Weekly review</button></div>
   <div id="tlPanel" role="tabpanel" aria-labelledby="${TL_TAB_IDS[TL.tab]}"></div>`;
   $('#tlAdd').onclick=()=>openTradePage(null,wsLocalDate());
   root.querySelectorAll('[data-tl-tab]').forEach(b=>b.onclick=()=>{if(!tdCanLeave())return;TL.tab=b.dataset.tlTab;TL.reviewIdx=0;renderTradesList();});
@@ -58,7 +60,7 @@ function tlRenderRows(){const box=$('#tlResults');if(!box)return;const all=tlSor
    ${all.length>list.length?`<button type="button" class="btn ghost tl-more" id="tlMore">Show ${Math.min(50,all.length-list.length)} more</button>`:''}`;
   box.querySelectorAll('[data-tl-sort]').forEach(b=>b.onclick=()=>{const k=b.dataset.tlSort;if(TL.sort===k)TL.desc=!TL.desc;else{TL.sort=k;TL.desc=k!=='symbol';}tlRenderRows();box.querySelector(`[data-tl-sort="${k}"]`)?.focus();});
   box.querySelectorAll('[data-tl-open]').forEach(row=>{const open=()=>openTradeDetail(Number(row.dataset.tlOpen));row.onclick=e=>{if(e.target.closest('[data-tl-review]'))return;open();};row.onkeydown=e=>{if(e.target===row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open();}};});
-  box.querySelectorAll('[data-tl-review]').forEach(b=>b.onclick=()=>{const id=Number(b.dataset.tlReview);TL.tab='review';TL.skipped.clear();renderTradesList();tlFocusReview(id);});
+  box.querySelectorAll('[data-tl-review]').forEach(b=>b.onclick=()=>tlOpenJournal(Number(b.dataset.tlReview)));
   const more=$('#tlMore');if(more)more.onclick=()=>{TL.limit+=50;tlRenderRows();};}
 
 function tlQueue(){return tlSorted(allTrades.filter(tlNeedsReview).filter(t=>!TL.skipped.has(t.id)));}
@@ -116,7 +118,7 @@ function tlRenderWeek(){const panel=$('#tlPanel'),range=tlWeekRange(TL.weekOffse
   $('#tlWkPrev').onclick=()=>{TL.weekOffset--;tlRenderWeek();};
   $('#tlWkNext').onclick=()=>{if(TL.weekOffset<0){TL.weekOffset++;tlRenderWeek();}};
   panel.querySelectorAll('[data-tl-open-trade]').forEach(b=>b.onclick=()=>openTradeDetail(Number(b.dataset.tlOpenTrade)));
-  const rv=$('#tlWkReview');if(rv)rv.onclick=()=>{TL.tab='review';TL.skipped.clear();TL.reviewIdx=0;renderTradesList();};
+  const rv=$('#tlWkReview');if(rv)rv.onclick=()=>{const first=tlSorted(w.trades.filter(t=>!wsReviewed(t)))[0];if(first)tlOpenJournal(first.id);};
   $('#tlFocusForm').onsubmit=async e=>{e.preventDefault();const content=$('#tlFocus').value.trim(),status=$('#tlFocusStatus');status.textContent='Saving…';
     try{const payload={kind:'note',title:'Weekly focus '+range.start,body:{content,tags:'weekly-review',pinned:false}};
       if(note)await wsApi('items/'+note.id,'PUT',{...payload,revision:note.revision});else await wsApi('items','POST',{...payload,clientId:crypto.randomUUID()});
