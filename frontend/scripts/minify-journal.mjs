@@ -7,7 +7,7 @@ import { transform } from "esbuild";
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
 const FILES = ["language.js", "onboarding.js", "feedback-page.js", "trade-drafts.js", "broker-import.js", "workspace.js", "calendar.js", "trade.js", "playbook.js", "profile.js", "meditation.js", "news.js",
-               "workspace.css", "theme.css", "theme-mercury.css"];
+               "workspace.css", "theme.css", "theme-mercury.css", "theme-book.css"];
 let before = 0, after = 0;
 for (const f of FILES) {
   const path = join(dist, f), src = readFileSync(path, "utf8");

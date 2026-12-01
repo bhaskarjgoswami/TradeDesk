@@ -4,6 +4,8 @@
 // Clicking a day opens the existing day view (trades, stats, trade form).
 const CAL={month:null,mode:'$',selected:null,filter:'all',search:'',notes:{}};
 try{CAL.mode=localStorage.getItem('tj_cal_mode')||'$';}catch{}
+// Book view heatmap range: 'year' (12-month squares) or 'month' (one month, big squares).
+CAL.view='year';try{if(localStorage.getItem('tj_heat_view')==='month')CAL.view='month';}catch{}
 const calIso=d=>d.toLocaleDateString('en-CA');
 const calMonday=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;};
 const calCapital=()=>Number(WS.prefs.settings.capital)||0;
@@ -25,11 +27,40 @@ function calShortMoney(value){const cur=wsDisplayCurrency(),amount=Number(value)
 function calDayValue(value){return CAL.mode==='R'?calFormat(value):calShortMoney(value);}
 function calCompact(value){if(CAL.mode==='R')return wsNum(value,1)+'R';try{return new Intl.NumberFormat(window.TDLocale?.language||undefined,{notation:'compact',maximumFractionDigits:1}).format(value);}catch{return calFormat(value);}}
 const calTrades=n=>`${n} trade${n===1?'':'s'}`;
-function renderMonth(){const now=new Date(),today=calIso(now);if(!CAL.month)CAL.month=new Date(now.getFullYear(),now.getMonth(),1);if(CAL.mode==='%')CAL.mode='$';
+// Year heatmap (book view): one square per day for the last 53 weeks, coloured by that day's result.
+function calYearHeat(byDate,today){
+  const end=new Date(today+'T12:00:00'),start=calMonday(new Date(end.getFullYear(),end.getMonth(),end.getDate()-52*7));
+  const days=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))days.push(new Date(d));
+  const vals=days.map(d=>{const iso=calIso(d),trades=byDate.get(iso)||[];return {d,iso,n:trades.length,v:calValue(trades)};});
+  const max=Math.max(0,...vals.map(x=>Math.abs(x.v||0)));
+  const traded=vals.filter(x=>x.v!==null&&x.n);
+  const net=traded.reduce((a,x)=>a+x.v,0);
+  const best=traded.reduce((b,x)=>!b||x.v>b.v?x:b,null),worst=traded.reduce((b,x)=>!b||x.v<b.v?x:b,null);
+  let run=0,longest=0;for(const x of traded){run=x.v>0?run+1:0;longest=Math.max(longest,run);}
+  let current=0;for(let i=traded.length-1;i>=0&&traded[i].v>0;i--)current++;
+  const fmtDay=x=>x?x.d.toLocaleDateString(window.TDLocale?.language||undefined,{month:'short',day:'numeric'}):'';
+  let lastMonth=-1;const months=[];
+  for(let w=0;w*7<vals.length;w++){const m=vals[w*7].d.getMonth();if(m!==lastMonth){months.push(`<span style="grid-column:${w+1}">${esc(vals[w*7].d.toLocaleDateString(window.TDLocale?.language||undefined,{month:'short'}))}</span>`);lastMonth=m;}}
+  const cells=vals.map(x=>{const tone=x.v>0?'pos':x.v<0?'neg':x.n?'flat':'',heat=x.v&&max?Math.min(1,Math.abs(x.v)/max).toFixed(2):0;
+    const label=`${x.d.toLocaleDateString(window.TDLocale?.language||undefined,{weekday:'short',month:'short',day:'numeric'})}${x.n?`: ${calFormat(x.v)}, ${calTrades(x.n)}`:''}`;
+    return `<button type="button" class="cy-day ${tone} ${x.iso===today?'today':''} ${x.iso===CAL.selected?'sel':''}" style="--heat:${heat}" data-cal-day="${x.iso}" title="${esc(label)}" aria-label="${esc(label)}"></button>`;}).join('');
+  const stat=(label,value,sub,tone)=>`<div class="cy-stat"><span>${label}</span><b class="${tone||''}">${value}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  return `<section class="cal-year" aria-label="Last 12 months">
+    <div class="cy-switch" role="group" aria-label="Heatmap range">${[['year','Year'],['month','Month']].map(([v,l])=>`<button type="button" data-cy-view="${v}" aria-pressed="${CAL.view===v}">${l}</button>`).join('')}</div>
+    <div class="cy-stats">${stat('Last 12 months',traded.length?calFormat(net):'—',`${traded.length} trading day${traded.length===1?'':'s'}`,net>0?'pos':net<0?'neg':'')}${stat('Best day',best&&best.v>0?calFormat(best.v):'—',best&&best.v>0?fmtDay(best):'','pos')}${stat('Worst day',worst&&worst.v<0?calFormat(worst.v):'—',worst&&worst.v<0?fmtDay(worst):'','neg')}${stat('Longest Streak',`${longest} day${longest===1?'':'s'}`,'')}${stat('Current Streak',`${current} day${current===1?'':'s'}`,'')}</div>
+    <div class="cy-wrap" style="--weeks:${Math.ceil(vals.length/7)}"><div class="cy-wdays" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+    <div class="cy-body"><div class="cy-months" aria-hidden="true">${months.join('')}</div><div class="cy-grid">${cells}</div></div></div>
+    <div class="cal-legend cy-legend" aria-hidden="true"><span>Losses</span><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="w1"></i><i class="w2"></i><i class="w3"></i><span>Wins</span></div>
+  </section>`;}
+function renderMonth(){const now=new Date(),today=calIso(now);if(!CAL.month)CAL.month=new Date(now.getFullYear(),now.getMonth(),1);
+  // Book view: today's day panel (the sticky note) is open the first time the journal shows, on wide screens.
+  if(!CAL.autoOpened){CAL.autoOpened=true;if(document.documentElement.hasAttribute('data-book')&&!CAL.selected&&!matchMedia('(max-width:980px)').matches)CAL.selected=today;}if(CAL.mode==='%')CAL.mode='$';
   const first=CAL.month,year=first.getFullYear(),month=first.getMonth(),start=calMonday(first),byDate=calByDate(),isCurrent=year===now.getFullYear()&&month===now.getMonth();
   const cells=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);cells.push(d);}
-  const dayCell=d=>{const iso=calIso(d),inMonth=d.getMonth()===month,trades=byDate.get(iso)||[],value=calValue(trades),tone=value>0?'pos':value<0?'neg':trades.length?'flat':'';
-    return `<button type="button" class="cal-day ${inMonth?'':'out'} ${tone} ${iso===today?'today':''} ${iso===CAL.selected?'sel':''}" ${iso===today?'aria-current="date"':''} aria-pressed="${iso===CAL.selected}" data-cal-day="${iso}" aria-label="${esc(d.toLocaleDateString(window.TDLocale?.language||undefined,{weekday:'long',month:'long',day:'numeric'}))}${trades.length?`, ${calTrades(trades.length)}, ${calFormat(value)}`:''}"><span class="cal-num">${iso===today?`<span class="cal-today"><span class="cal-today-label">Today </span>${d.getDate()}</span>`:d.getDate()}</span>${trades.length?`<span class="cal-count">${calTrades(trades.length)}</span><b class="cal-val">${value===null?'Open':calDayValue(value)}</b><b class="cal-val-short" aria-hidden="true">${value===null?'Open':CAL.mode==='R'?calCompact(value):calShortMoney(value)}</b>`:''}</button>`;};
+  // Heatmap strength: each day's size relative to the month's biggest day (book view colours cells by it).
+  let heatMax=0;for(const d of cells){if(d.getMonth()!==month)continue;const v=calValue(byDate.get(calIso(d))||[]);if(v)heatMax=Math.max(heatMax,Math.abs(v));}
+  const dayCell=d=>{const iso=calIso(d),inMonth=d.getMonth()===month,trades=byDate.get(iso)||[],value=calValue(trades),tone=value>0?'pos':value<0?'neg':trades.length?'flat':'';const heat=value&&heatMax?Math.min(1,Math.abs(value)/heatMax).toFixed(2):0;
+    return `<button type="button" class="cal-day ${inMonth?'':'out'} ${tone} ${iso===today?'today':''} ${iso===CAL.selected?'sel':''}" ${iso===today?'aria-current="date"':''} aria-pressed="${iso===CAL.selected}" data-cal-day="${iso}" style="--heat:${heat}" aria-label="${esc(d.toLocaleDateString(window.TDLocale?.language||undefined,{weekday:'long',month:'long',day:'numeric'}))}${trades.length?`, ${calTrades(trades.length)}, ${calFormat(value)}`:''}"><span class="cal-num">${iso===today?`<span class="cal-today"><span class="cal-today-label">Today </span>${d.getDate()}</span>`:d.getDate()}</span>${trades.length?`<span class="cal-count">${calTrades(trades.length)}</span><b class="cal-val">${value===null?'Open':calDayValue(value)}</b><b class="cal-val-short" aria-hidden="true">${value===null?'Open':CAL.mode==='R'?calCompact(value):calShortMoney(value)}</b>`:''}</button>`;};
   // One row per week that touches the month; the last cell is that whole week's total.
   const weeks=[];for(let w=0;w<6;w++){const days=cells.slice(w*7,w*7+7);if(days.some(d=>d.getMonth()===month))weeks.push(days);}
   const weekCell=(days,n)=>{const trades=days.flatMap(d=>byDate.get(calIso(d))||[]),value=calValue(trades),current=days.some(d=>calIso(d)===today);
@@ -40,11 +71,12 @@ function renderMonth(){const now=new Date(),today=calIso(now);if(!CAL.month)CAL.
   const monthLine=monthTrades.length?`<p class="cal-msum"><b class="${mValue>0?'pos':mValue<0?'neg':''}">${calFormat(mValue)}</b><span>${calTrades(monthTrades.length)}</span>${mClosed.length?`<span>${wsNum(mWins/mClosed.length*100,0)}% win</span>`:''}</p>`:'';
   const firstRun=window.tradesLoaded&&!allTrades.length;
   const welcome=firstRun?`<section class="ws-card cal-first" aria-labelledby="calFirstTitle"><div><h2 id="calFirstTitle">Add your first trade</h2><p>Log a trade by hand, or bring in your history from a broker CSV. Your calendar, P&amp;L and stats fill in from there.</p></div><div class="cal-first-actions">${wsBtn('Log your first trade','cal-add')}${wsBtn('Import broker CSV','import',true)}${wsBtn('Connect an exchange','connect-exchange',true)}</div></section>`:'';
-  $('#ws-month').innerHTML=`<div class="cal-head"><div class="cal-title"><h1>Journal</h1><p>Review your trades, emotions, and patterns to build consistency and self-awareness.</p></div><div class="ws-actions"><div class="cal-seg" role="group" aria-label="Show values as">${[['$','Net P&L in money'],['R','R-multiple']].map(([m,label])=>`<button type="button" data-cal-mode="${m}" aria-pressed="${CAL.mode===m}" title="${label}">${m==='$'?esc(calSymbol()):m}</button>`).join('')}</div><button type="button" class="cal-sync" id="calSync" data-needs-delta ${window.tdDeltaConnected?'':'hidden'} aria-label="Sync trades from broker" data-tip="Sync trades from broker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></button>${wsBtn('+ Add trade','cal-add',true)}<button type="button" class="cal-arrow cal-toggle" id="calPanelToggle" aria-label="${CAL.selected?'Hide day details':'Day details'}" title="${CAL.selected?'Hide day details':'Day details'}" aria-expanded="${Boolean(CAL.selected)}">${CAL.selected?'»':'«'}</button></div></div>${welcome}<div class="cal-layout ${CAL.selected?'with-panel':''}"><div class="cal-main">
+  $('#ws-month').innerHTML=`<div class="cal-head"><div class="cal-title"><h1>Journal</h1><p>Review your trades, emotions, and patterns to build consistency and self-awareness.</p></div><div class="ws-actions"><div class="cal-seg" role="group" aria-label="Show values as">${[['$','Net P&L in money'],['R','R-multiple']].map(([m,label])=>`<button type="button" data-cal-mode="${m}" aria-pressed="${CAL.mode===m}" title="${label}">${m==='$'?esc(calSymbol()):m}</button>`).join('')}</div><button type="button" class="cal-sync" id="calSync" data-needs-delta ${window.tdDeltaConnected?'':'hidden'} aria-label="Sync trades from broker" data-tip="Sync trades from broker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></button>${wsBtn('+ Add trade','cal-add',true)}<button type="button" class="cal-arrow cal-toggle" id="calPanelToggle" aria-label="${CAL.selected?'Hide day details':'Day details'}" title="${CAL.selected?'Hide day details':'Day details'}" aria-expanded="${Boolean(CAL.selected)}">${CAL.selected?'»':'«'}</button></div></div>${welcome}<div class="cal-layout ${CAL.selected?'with-panel':''}"><div class="cal-main cy-mode-${CAL.view}">${firstRun?'':calYearHeat(byDate,today)}
   <section class="ws-card cal-card"><div class="cal-bar"><div class="cal-nav"><button type="button" class="cal-arrow" data-cal-shift="-1" aria-label="Previous month">‹</button><button type="button" class="cal-arrow" data-cal-shift="1" aria-label="Next month">›</button><h2>${esc(first.toLocaleDateString(window.TDLocale?.language||undefined,{month:'long',year:'numeric'}))}</h2></div>${monthLine}<button type="button" class="cal-this" data-cal-shift="0" ${isCurrent?'disabled':''}>This month</button></div>
-  <div class="cal-week">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}<span class="cal-week-total">Week</span></div><div class="cal-grid">${grid}</div></section>
+  <div class="cal-week">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}<span class="cal-week-total">Week</span></div><div class="cal-grid">${grid}</div><div class="cal-legend" aria-hidden="true"><span>Losses</span><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="w1"></i><i class="w2"></i><i class="w3"></i><span>Wins</span></div></section>
   ${firstRun?'':`<div class="cal-bottom"><section class="ws-card">${calSummary(monthTrades,first)}</section></div>`}</div>${CAL.selected?'<aside class="ws-card cal-panel" id="calPanel" aria-label="Day details"></aside>':''}</div>`;
   $$('#ws-month [data-cal-day]').forEach(cell=>cell.onclick=()=>calSelect(cell.dataset.calDay));
+  $$('#ws-month [data-cy-view]').forEach(b=>b.onclick=()=>{CAL.view=b.dataset.cyView;try{localStorage.setItem('tj_heat_view',CAL.view);}catch{}renderMonth();});
   $('#calSync').onclick=calSyncBroker;window.tdCheckDelta?.();
   $('#calPanelToggle').onclick=()=>{if(CAL.selected)CAL.selected=null;else CAL.selected=isCurrent?today:calIso(first);renderMonth();};
   if(CAL.selected)renderDayPanel();

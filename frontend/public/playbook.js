@@ -41,8 +41,48 @@ function renderPlaybook(){const all=WS.items.strategy,plans=all.filter(i=>i.body
     ${presets.length?`<p class="pbv-cap pbv-sec">Presets</p>${presets.map(prow).join('')}`:''}
     ${archived.length?`<p class="pbv-cap pbv-sec">Archived</p>${archived.map(row).join('')}`:''}</aside>`;
   const main=cur.item?pbPlanView(cur.item):cur.preset?pbPresetView(cur.preset):`<div class="pbv-main">${wsEmpty('Write down your edge','Create a plan with your charting process, entry criteria and example charts.','new-strategy','+ New plan')}</div>`;
+  if(document.documentElement.hasAttribute('data-book')){pbRenderCards(plans,archived,presets,cur);return;}
   $('#ws-strategies').innerHTML=`${wsErrorBanner()}<div class="pbv ${PB.collapsed?'collapsed':''}">${side}${main}</div>`;
   pbBind(cur);}
+
+// ---------- book view: plans as cards, click opens a preview ----------
+function pbCardSwitch(item){return `<button type="button" class="pbv-switch pbc-switch" role="switch" aria-checked="${!!item.body.primary}" data-pb-card-primary="${item.id}" aria-label="Active plan: ${esc(item.title)}" ${item.body.active?'':'disabled'}><span></span></button>`;}
+function pbCard(item){const trades=allTrades.filter(t=>Number(t.strategy_id)===item.id),s=wsSummary(trades);
+  return `<article class="pbc ${item.body.primary?'is-active':''} ${item.body.active?'':'is-archived'}" style="--dot:${pbDot(item)}"><button type="button" class="pbc-open" data-pb-preview="${item.id}" aria-label="Open ${esc(item.title)}"></button>
+    <div class="pbc-top"><i class="pbv-dot" style="--dot:${pbDot(item)}"></i>${item.body.primary?'<em class="pbv-pill">Active</em>':item.body.active?'':'<em class="pbc-arch">Archived</em>'}</div>
+    <h3>${esc(item.title)}</h3><p>${esc(pbSub(item.body))}</p>
+    <div class="pbc-stats"><span><b>${trades.length}</b>Trades</span><span><b>${s.closed.length?wsNum(s.winRate,0)+'%':'—'}</b>Win rate</span><span><b class="${s.closed.length?wsSign(s.net):''}">${s.closed.length?money(s.net):'—'}</b>Net P&amp;L</span></div></article>`;}
+function pbPresetCard([key,t]){return `<article class="pbc pbc-preset"><button type="button" class="pbc-open" data-pb-preview="p:${esc(key)}" aria-label="Open ${esc(t.name)}"></button>
+    <div class="pbc-top"><i class="pbv-dot preset"></i><em class="pbc-arch">Preset</em></div><h3>${esc(t.name)}</h3><p>${esc(t.criteria.length+' entry criteria')}</p>
+    <div class="pbc-foot"><button type="button" class="btn ghost pbc-use" data-pb-preset="${esc(key)}">Use preset</button></div></article>`;}
+function pbRenderCards(plans,archived,presets,cur){
+  const newCard=`<div class="pb-new pbc pbc-new"><button type="button" class="pbc-newbtn" id="pbNew" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New plan</span></button><div class="pb-menu" id="pbNewMenu" role="menu" hidden><button type="button" role="menuitem" data-pb-blank>Blank plan</button>${presets.map(([key,t])=>`<button type="button" role="menuitem" data-pb-preset="${esc(key)}">From preset: ${esc(t.name)}</button>`).join('')}</div></div>`;
+  const section=(title,cards)=>cards?`<section class="pbc-sec"><h2 class="pbv-cap">${title}</h2><div class="pbc-grid">${cards}</div></section>`:'';
+  // Clicking a card opens that plan as a full page here, with a link back to the cards.
+  if(PB.preview&&(cur.item||cur.preset)){
+    $('#ws-strategies').innerHTML=`${wsErrorBanner()}<div class="pbc-detail"><button type="button" class="pbc-back" data-pb-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to plans</button><div class="pbv pbc-full">${cur.item?pbPlanView(cur.item):pbPresetView(cur.preset)}</div></div>`;
+  }else{
+    $('#ws-strategies').innerHTML=`${wsErrorBanner()}<div class="pbc-page">${section('My plans',newCard+plans.map(pbCard).join(''))}${section('Presets',presets.map(pbPresetCard).join(''))}${section('Archived',archived.map(pbCard).join(''))}</div>`;
+  }
+  // Full-page plan: the Active switch sits with the header buttons instead of its own band.
+  const band=$('#ws-strategies .pbc-full .pbv-active'),acts=$('#ws-strategies .pbc-full .pbv-acts');
+  if(band&&acts&&band.querySelector('.pbv-switch')){band.classList.add('pbc-inline-active');acts.prepend(band);}
+  const ed=$('#ws-strategies .pbc-full .pbv-edit');if(ed){ed.classList.add('pbc-icon-edit');ed.setAttribute('aria-label','Edit plan');}
+  // Shadow under the pinned header once the plan scrolls under it.
+  const head=$('#ws-strategies .pbc-full .pbv-head'),scroller=head?.closest('.main');
+  if(head&&scroller){const upd=()=>head.classList.toggle('is-stuck',head.getBoundingClientRect().top<=scroller.getBoundingClientRect().top+30&&scroller.scrollTop>40);scroller.onscroll=upd;upd();}
+  // Hover tooltips for the header buttons (book view); drop the slow browser title tooltips.
+  const tr=t=>window.TDLocale?.translate?window.TDLocale.translate(t):t;
+  [['[data-pb-delete]','Delete plan'],['[data-pb-dup]','Duplicate plan'],['.pbc-icon-edit','Edit plan'],['[data-pb-restore]','Restore plan'],['.pbc-inline-active .pbv-switch','Turn on to make this your active plan']].forEach(([sel,tip])=>{const el=$('#ws-strategies .pbc-full '+sel);if(el){el.removeAttribute('title');el.dataset.tip=tr(tip);}});
+  pbBind(cur);
+  const root=$('#ws-strategies');
+  root.querySelectorAll('[data-pb-preview]').forEach(b=>b.onclick=()=>{const v=b.dataset.pbPreview;PB.sel=v.startsWith('p:')?v:Number(v);PB.preview=true;renderPlaybook();document.querySelector('#pane-edge')?.closest('.main')?.scrollTo?.({top:0});});
+  root.querySelectorAll('[data-pb-card-primary]').forEach(b=>b.onclick=async event=>{event.stopPropagation();const item=WS.items.strategy.find(i=>i.id===Number(b.dataset.pbCardPrimary));if(!item)return;const turnOn=!item.body.primary;b.disabled=true;
+    try{if(turnOn)await pbSetPrimary(item);else await wsApi('items/'+item.id,'PUT',pbPayload(item,{primary:false}));await wsReload('strategy');renderPlaybook();toast(turnOn?`${item.title} is now your active plan`:'No plan is active now');if(typeof routineState!=='undefined'&&routineState)renderRoutinePanel();}
+    catch(error){toast(error.message);b.disabled=false;}});
+  root.querySelector('[data-pb-close]')?.addEventListener('click',()=>{PB.preview=false;renderPlaybook();root.scrollIntoView?.({block:'start'});});
+  if(PB.preview)root.querySelector('.pbc-back')?.focus({preventScroll:true});
+}
 
 // ---------- view mode ----------
 function pbSection(icon,title,inner){return `<section class="pbv-sec-block"><h3 class="pbv-cap">${PB_IC[icon]}${title}</h3>${inner}</section>`;}
@@ -136,8 +176,8 @@ async function pbUpload(key,file){const status=$('#pbStatus');if(!file)return;if
 // ---------- events ----------
 function pbBind(cur){const root=$('#ws-strategies'),on=(sel,fn)=>root.querySelectorAll(sel).forEach(el=>fn(el));
   const guard=()=>!PB.draft||!PB.dirty||confirm('Discard your unsaved changes to this plan?');
-  const newBtn=$('#pbNew'),newMenu=$('#pbNewMenu');newBtn.onclick=event=>{event.stopPropagation();pbCloseMenus();newMenu.hidden=false;newBtn.setAttribute('aria-expanded','true');newMenu.querySelector('button')?.focus();};
-  $('#pbFold').onclick=()=>{PB.collapsed=!PB.collapsed;try{localStorage.setItem('tj_pb_collapsed',PB.collapsed?'1':'0');}catch{}renderPlaybook();};
+  const newBtn=$('#pbNew'),newMenu=$('#pbNewMenu');if(newBtn)newBtn.onclick=event=>{event.stopPropagation();pbCloseMenus();newMenu.hidden=false;newBtn.setAttribute('aria-expanded','true');newMenu.querySelector('button')?.focus();};
+  if($('#pbFold'))$('#pbFold').onclick=()=>{PB.collapsed=!PB.collapsed;try{localStorage.setItem('tj_pb_collapsed',PB.collapsed?'1':'0');}catch{}renderPlaybook();};
   on('[data-pb-sel]',b=>b.onclick=()=>{const v=b.dataset.pbSel,next=v.startsWith('p:')?v:Number(v);if(next===PB.sel||!guard())return;PB.draft=null;PB.dirty=false;PB.sel=next;renderPlaybook();});
   on('[data-pb-blank]',b=>b.onclick=()=>{pbCloseMenus();pbStartNew();});
   on('[data-pb-preset]',b=>b.onclick=event=>{event.stopPropagation();pbFromPreset(b.dataset.pbPreset,b);});
@@ -190,7 +230,7 @@ async function pbDuplicate(item,button){button.disabled=true;
   try{const created=await wsApi('items','POST',{kind:'strategy',title:item.title+' (copy)',body:{...clonePlan(item.body),primary:false,active:true},clientId:crypto.randomUUID()});await wsReload('strategy');PB.sel=created.id;PB.draft=null;renderPlaybook();toast('Plan duplicated');}
   catch(error){toast(error.message);button.disabled=false;}}
 async function pbDelete(item,button){if(!await tdConfirm(`Delete "${item.title}"? Trades logged with it keep their saved copy of the plan.`,{confirmLabel:'Delete',danger:true}))return;button.disabled=true;
-  try{await wsApi('items/'+item.id,'DELETE',{revision:item.revision});await wsReload('strategy');PB.sel=null;PB.draft=null;renderPlaybook();toast('Plan deleted');}
+  try{await wsApi('items/'+item.id,'DELETE',{revision:item.revision});await wsReload('strategy');PB.sel=null;PB.draft=null;PB.preview=false;renderPlaybook();toast('Plan deleted');}
   catch(error){toast(error.message);button.disabled=false;}}
 function pbCloseMenus(){$$('#ws-strategies .pb-menu').forEach(m=>{if(m.id==='pbNewMenu')m.hidden=true;else m.remove();});$('#pbNew')?.setAttribute('aria-expanded','false');}
 function pbOpenMenu(button){pbCloseMenus();const item=WS.items.strategy.find(i=>i.id===Number(button.dataset.pbMenu));if(!item)return;

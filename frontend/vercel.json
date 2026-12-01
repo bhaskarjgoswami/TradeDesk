@@ -59,7 +59,7 @@
       ]
     },
     {
-      "source": "/(workspace|theme|theme-mercury).css",
+      "source": "/(workspace|theme|theme-mercury|theme-book).css",
       "headers": [
         {
           "key": "Cache-Control",
