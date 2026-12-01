@@ -1648,5 +1648,9 @@
   "Your plans and checklists. Turn one on to make it your active plan.": "你的计划和清单。打开其中一个，使其成为当前计划。",
   "Back to plans": "返回计划",
   "Restore plan": "恢复计划",
-  "Turn on to make this your active plan": "打开以设为当前计划"
+  "Turn on to make this your active plan": "打开以设为当前计划",
+  "+ Add step": "+ 添加步骤",
+  "{value2} of 6": "{value2} / 6",
+  "{value3} of 6": "{value3} / 6",
+  "Step limit reached": "已达步骤上限"
 }

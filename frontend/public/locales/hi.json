@@ -1648,5 +1648,9 @@
   "Your plans and checklists. Turn one on to make it your active plan.": "आपकी योजनाएँ और चेकलिस्ट। किसी एक को चालू करके उसे सक्रिय योजना बनाएँ।",
   "Back to plans": "योजनाओं पर वापस",
   "Restore plan": "योजना पुनर्स्थापित करें",
-  "Turn on to make this your active plan": "इसे अपनी सक्रिय योजना बनाने के लिए चालू करें"
+  "Turn on to make this your active plan": "इसे अपनी सक्रिय योजना बनाने के लिए चालू करें",
+  "+ Add step": "+ चरण जोड़ें",
+  "{value2} of 6": "6 में से {value2}",
+  "{value3} of 6": "6 में से {value3}",
+  "Step limit reached": "चरण सीमा पूरी हुई"
 }

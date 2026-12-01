@@ -1648,5 +1648,9 @@
   "Your plans and checklists. Turn one on to make it your active plan.": "Seus planos e checklists. Ative um para torná-lo seu plano ativo.",
   "Back to plans": "Voltar aos planos",
   "Restore plan": "Restaurar plano",
-  "Turn on to make this your active plan": "Ative para torná-lo seu plano ativo"
+  "Turn on to make this your active plan": "Ative para torná-lo seu plano ativo",
+  "+ Add step": "+ Adicionar passo",
+  "{value2} of 6": "{value2} de 6",
+  "{value3} of 6": "{value3} de 6",
+  "Step limit reached": "Limite de passos atingido"
 }

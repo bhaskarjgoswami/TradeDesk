@@ -973,3 +973,19 @@ html[data-book] #ws-trades>.ws-header{position:relative;z-index:4}
 html[data-book] #wsPerfBody .ws-kpis{border-top:0!important;border-bottom:0!important}
 html[data-book] #wsPerfBody .ws-kpis+*{border-top:0!important}
 html[data-book] #wsPerfBody .ws-kpi{border-top:0!important;border-bottom:0!important}
+@media(min-width:1180px){
+  /* Trade plan full page: plan on the left page, its stats on the right; nothing sits on the spine */
+  html[data-book] .pbc-full .pbv-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:var(--gut)!important}
+  html[data-book] .pbc-full .pbv-col{max-width:none}
+  html[data-book] .pbc-full .pbv-body:not(:has(.pbv-aside)){display:block!important}
+  html[data-book] .pbc-full .pbv-body:not(:has(.pbv-aside))>.pbv-col{columns:2;column-gap:var(--gut)}
+  html[data-book] .pbc-full .pbv-col>*{break-inside:avoid}
+}
+/* Routine step popup: solid paper so the buttons under it don't show through */
+html[data-book] .rs-pop{background:var(--paper)!important;z-index:60}
+html[data-book] .routine-add{border-color:color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink)}
+html[data-book] .routine-add:hover:not(:disabled){border-color:var(--accent-c);color:var(--accent-c);background:color-mix(in srgb,var(--accent-c) 6%,transparent)}
+html[data-book] #routineEditor .routine-add{width:100%!important;max-width:none}
+@media(min-width:1180px){
+  html[data-book] .pbc-full .pbv-active{max-width:calc((100% - var(--gut))/2)}
+}

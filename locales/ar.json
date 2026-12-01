@@ -1648,5 +1648,9 @@
   "Your plans and checklists. Turn one on to make it your active plan.": "خططك وقوائم التحقق. فعّل واحدة لتصبح خطتك النشطة.",
   "Back to plans": "العودة إلى الخطط",
   "Restore plan": "استعادة الخطة",
-  "Turn on to make this your active plan": "فعّلها لتصبح خطتك النشطة"
+  "Turn on to make this your active plan": "فعّلها لتصبح خطتك النشطة",
+  "+ Add step": "+ إضافة خطوة",
+  "{value2} of 6": "{value2} من 6",
+  "{value3} of 6": "{value3} من 6",
+  "Step limit reached": "تم بلوغ حد الخطوات"
 }
