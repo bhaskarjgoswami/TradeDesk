@@ -1047,6 +1047,10 @@ html[data-book] .cal-grid .cal-wkcell-val{font-size:14px!important;line-height:1
 @media(min-width:1180px){
   /* Feedback: the form on the left page, your submissions on the right */
   html[data-book] #feedbackPage.feedback-page{max-width:none!important;margin:0!important;padding:30px 80px 48px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start}
-  html[data-book] #feedbackPage>.feedback-heading,html[data-book] #feedbackPage>#feedbackForm,html[data-book] #feedbackPage>.feedback-success{grid-column:1}
-  html[data-book] #feedbackPage>section.feedback-card:not(.feedback-success){grid-column:2;grid-row:1/span 2;margin-top:0!important}
+  html[data-book] #feedbackPage.feedback-page{min-height:calc(100dvh - 150px);grid-template-rows:auto 1fr}
+  /* Icon and title sit in the centre of the left page; the form and your submissions fill the right page */
+  html[data-book] #feedbackPage>.feedback-heading{grid-column:1;grid-row:1/span 2;align-self:center;justify-self:center;text-align:center;display:flex!important;flex-direction:column;align-items:center;border:0!important;padding:0!important;margin:0!important}
+  html[data-book] #feedbackPage>.feedback-heading .feedback-symbol{margin:0 auto 14px}
+  html[data-book] #feedbackPage>#feedbackForm,html[data-book] #feedbackPage>.feedback-success{grid-column:2;grid-row:1;margin-top:0!important}
+  html[data-book] #feedbackPage>section.feedback-card:not(.feedback-success):not(#feedbackForm){grid-column:2;grid-row:2;align-self:start;margin-top:24px!important}
 }

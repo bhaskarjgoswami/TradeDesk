@@ -25,8 +25,10 @@ export function mountBilling(host,onMembershipChange) {
     /* Book view two-page spread: heading and switch on the left page, Free left, Pro right, nothing on the spine */
     @media(min-width:1180px){
       :host([data-book]) .billing-page{max-width:none!important;margin:0!important;padding:30px 80px 48px!important}
-      :host([data-book]) .billing-heading{justify-content:flex-start!important;text-align:left!important;padding:0 0 24px!important;max-width:calc((100% - var(--gut,112px))/2)}
-      :host([data-book]) .bill-bar{justify-content:flex-start!important;flex-wrap:wrap;max-width:calc((100% - var(--gut,112px))/2);margin-bottom:28px!important}
+      :host([data-book]) .billing-page .billing-heading{justify-content:flex-start!important;align-items:flex-start!important;text-align:left!important;padding:0 0 20px!important;max-width:calc((100% - var(--gut,112px))/2)}
+      :host([data-book]) .billing-page .billing-heading h1{text-align:left!important;margin:0!important}
+      :host([data-book]) .billing-page .bill-bar{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:10px!important;max-width:calc((100% - var(--gut,112px))/2);margin-bottom:28px!important}
+      :host([data-book]) .billing-page .bill-controls{justify-content:flex-start!important}
       :host([data-book]) .billing-page .plan-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0 var(--gut,112px)!important}
       :host([data-book]) .billing-page .featured .pc-feats{grid-template-columns:1fr!important}
     }
