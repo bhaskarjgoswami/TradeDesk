@@ -1652,5 +1652,8 @@
   "+ Add step": "+ إضافة خطوة",
   "{value2} of 6": "{value2} من 6",
   "{value3} of 6": "{value3} من 6",
-  "Step limit reached": "تم بلوغ حد الخطوات"
+  "Step limit reached": "تم بلوغ حد الخطوات",
+  "Help": "مساعدة",
+  "Terms & Conditions": "الشروط والأحكام",
+  "Help and legal": "المساعدة والمعلومات القانونية"
 }

@@ -1652,5 +1652,8 @@
   "+ Add step": "+ Ajouter une étape",
   "{value2} of 6": "{value2} sur 6",
   "{value3} of 6": "{value3} sur 6",
-  "Step limit reached": "Limite d’étapes atteinte"
+  "Step limit reached": "Limite d’étapes atteinte",
+  "Help": "Aide",
+  "Terms & Conditions": "Conditions générales",
+  "Help and legal": "Aide et mentions légales"
 }

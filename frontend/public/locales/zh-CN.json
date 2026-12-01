@@ -1652,5 +1652,8 @@
   "+ Add step": "+ 添加步骤",
   "{value2} of 6": "{value2} / 6",
   "{value3} of 6": "{value3} / 6",
-  "Step limit reached": "已达步骤上限"
+  "Step limit reached": "已达步骤上限",
+  "Help": "帮助",
+  "Terms & Conditions": "条款和条件",
+  "Help and legal": "帮助与法律信息"
 }

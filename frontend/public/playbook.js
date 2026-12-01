@@ -168,7 +168,7 @@ async function pbSave(){const d=PB.draft,isNew=d.id==='new',item=isNew?null:WS.i
     PB.draft=null;PB.dirty=false;toast(isNew?'Plan created':'Plan saved');}
   catch(error){toast(error.message);}finally{PB.busy=false;renderPlaybook();pbRenderEditor();if(typeof routineState!=='undefined'&&routineState)renderRoutinePanel();}}
 async function pbUpload(key,file){const status=$('#pbStatus');if(!file)return;if(!file.type.startsWith('image/')){status.textContent='Choose an image file';return;}status.textContent='Uploading chart…';
-  try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});
+  try{const data=await new Promise(async(resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(await (window.tdCompressImage||(f=>f))(file));});
     const response=await fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});const result=await response.json();if(!response.ok||!result.path)throw Error('Chart upload failed');
     PB.draft.body[key]=[...(PB.draft.body[key]||[]),result.path];pbRerender();$('#pbStatus').textContent='Chart attached. Save the plan to keep it.';}
   catch(error){status.textContent=error.message;}}

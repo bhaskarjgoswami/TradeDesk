@@ -989,3 +989,9 @@ html[data-book] #routineEditor .routine-add{width:100%!important;max-width:none}
 @media(min-width:1180px){
   html[data-book] .pbc-full .pbv-active{max-width:calc((100% - var(--gut))/2)}
 }
+html[data-book] .settings-legal{border-top:1px solid var(--hair)}
+html[data-book] .settings-legal button{color:var(--ink-faint)}
+html[data-book] .settings-legal button:hover{color:var(--ink)}
+@media(min-width:1180px){
+  html[data-book] #pane-settings .settings-legal{grid-column:1;grid-row:2;align-self:end;margin-top:12px}
+}

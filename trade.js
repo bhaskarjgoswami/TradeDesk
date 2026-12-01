@@ -52,7 +52,7 @@ function renderTradePage(){const t=TF.trade||TF.draft||{},review=wsReview(t),[en
   const chips=tfChips;
   const emoji=tfEmoji,followed=review.followedPlan===true?'yes':review.followedPlan===false?'no':'';
   const item=TF.queue[TF.queueIdx];
-  $('#ws-trade').innerHTML=`<div class="tf-head"><div class="tf-title"><h1>${TF.trade?'Edit trade':'Add trade'}</h1><p>Record the trade after you exit.</p></div>${TF.trade?`<span class="ws-tag">${esc(t.symbol||'')} · ${esc(t.date||'')}</span>`:`<div class="tf-head-actions"><label class="tf-quick-switch"><input type="checkbox" id="tfQuick" role="switch" ${TF.quick?'checked':''}><span>Quick add</span></label><button type="button" class="btn ghost" id="tfPull" data-needs-delta ${window.tdDeltaConnected?'':'hidden'}>↧ Pull from Delta</button></div>`}</div>
+  $('#ws-trade').innerHTML=`<div class="tf-head"><div class="tf-title"><h1>${TF.trade?'Edit trade':'Add trade'}</h1><p>Record the trade after you exit.</p></div>${TF.trade?`<span class="ws-tag">${esc(t.symbol||'')} · ${esc(t.date||'')}</span>`:`<div class="tf-head-actions"><label class="tf-quick-switch"><input type="checkbox" id="tfQuick" role="switch" ${TF.quick?'checked':''}><span>Quick add</span></label><button type="button" class="btn ghost" id="tfPull" data-needs-delta ${window.tdDeltaConnected?'':'hidden'}>↧ Pull from Delta</button><button type="button" class="btn ghost" data-ws-action="import" title="Add trades from a CSV, Excel or XML file">Import trades</button></div>`}</div>
   ${item?`<div class="tf-import"><b>Delta import · ${TF.queueIdx+1} of ${TF.queue.length}</b><span>${esc(item.symbol||'')}${item.time?' · '+esc(item.time):''}</span>${item.open?'<span class="ws-tag amber">Still open · journal it after you exit</span>':''}<button type="button" class="ws-link" id="tfSkip">Skip ›</button></div>`:''}
   <form id="tfForm" class="tf-grid${TF.quick?' tf-quick':''}" novalidate>
    <section class="ws-card tf-left"><div class="tf-card-head"><h2>Trade details</h2><div class="tf-live" id="tfLive" role="status" aria-live="polite"><span>Net P&amp;L <b class="num" id="tfLivePnl">-</b></span><span>Return <b class="num" id="tfLiveR">-</b></span><small id="tfLiveFee" hidden>after fees</small></div></div>
@@ -112,17 +112,7 @@ function tfPreview(path,label){let box=$('#tfLightbox');if(!box){box=document.cr
 // Chart screenshots are often 1 to 3 MB PNGs. Resize to at most 2400px and
 // re-encode as WebP (JPEG where WebP encoding is missing) before upload; keep
 // the original when that is not smaller. GIFs keep their animation.
-async function tfShrink(file){
-  if(file.type==='image/gif'||typeof createImageBitmap!=='function')return file;
-  try{
-    const bitmap=await createImageBitmap(file),scale=Math.min(1,2400/Math.max(bitmap.width,bitmap.height));
-    const canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
-    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
-    const encode=type=>new Promise(resolve=>canvas.toBlob(blob=>resolve(blob&&blob.type===type?blob:null),type,.9));
-    const blob=await encode('image/webp')||await encode('image/jpeg');
-    return blob&&blob.size<file.size?blob:file;
-  }catch{return file;}
-}
+async function tfShrink(file){return window.tdCompressImage?window.tdCompressImage(file):file;}
 async function tfUpload(file,key){if(!file)return;if(!['image/png','image/jpeg','image/gif','image/webp'].includes(file.type)||file.size>15*1024*1024){toast('Choose a PNG, JPG, GIF or WebP image under 15 MB.');return;}
   TF.uploads++;const zone=$('#tfChart-'+key);zone.classList.add('busy');zone.setAttribute('aria-busy','true');
   const task=(async()=>{

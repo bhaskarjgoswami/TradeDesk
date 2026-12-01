@@ -1652,5 +1652,8 @@
   "+ Add step": "+ चरण जोड़ें",
   "{value2} of 6": "6 में से {value2}",
   "{value3} of 6": "6 में से {value3}",
-  "Step limit reached": "चरण सीमा पूरी हुई"
+  "Step limit reached": "चरण सीमा पूरी हुई",
+  "Help": "सहायता",
+  "Terms & Conditions": "नियम और शर्तें",
+  "Help and legal": "सहायता और कानूनी"
 }

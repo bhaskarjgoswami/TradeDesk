@@ -130,15 +130,17 @@ export default function Legal({ page }) {
   const updated=new Intl.DateTimeFormat(language,{dateStyle:'long',timeZone:'UTC'}).format(new Date(LEGAL_UPDATED+'T00:00:00Z'));
   const p = PAGES[page];
   if (!p) return <Navigate to="/" replace />;
+  // Opened inside the journal's popup (Settings footer): page content only, no site header or footer.
+  const embed = new URLSearchParams(window.location.search).has("embed");
   return (
-    <div className="pub">
-      <PublicHeader />
+    <div className="pub" data-embed={embed || undefined}>
+      {!embed && <PublicHeader />}
       <main className="pub-legal">
         <h1>{p.title}</h1>
         {p.body}
         <p className="muted">Last updated {updated}</p>
       </main>
-      <PublicFooter />
+      {!embed && <PublicFooter />}
     </div>
   );
 }
