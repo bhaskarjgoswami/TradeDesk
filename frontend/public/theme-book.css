@@ -973,3 +973,4 @@ html[data-book] #ws-trades>.ws-header{position:relative;z-index:4}
 /* Performance: no rules above or below the four headline numbers */
 html[data-book] #wsPerfBody .ws-kpis{border-top:0!important;border-bottom:0!important}
 html[data-book] #wsPerfBody .ws-kpis+*{border-top:0!important}
+html[data-book] #wsPerfBody .ws-kpi{border-top:0!important;border-bottom:0!important}
