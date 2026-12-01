@@ -1049,10 +1049,4 @@ html[data-book] .cal-grid .cal-wkcell-val{font-size:14px!important;line-height:1
   html[data-book] #feedbackPage.feedback-page{max-width:none!important;margin:0!important;padding:30px 80px 48px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start}
   html[data-book] #feedbackPage>.feedback-heading,html[data-book] #feedbackPage>#feedbackForm,html[data-book] #feedbackPage>.feedback-success{grid-column:1}
   html[data-book] #feedbackPage>section.feedback-card:not(.feedback-success){grid-column:2;grid-row:1/span 2;margin-top:0!important}
-  /* Plans & billing: heading and switch on the left page, Free on the left, Pro on the right */
-  html[data-book] #pane-billing .billing-page{max-width:none!important;padding:30px 80px 48px!important;margin:0!important}
-  html[data-book] #pane-billing .billing-heading{justify-content:flex-start!important;text-align:left!important;padding:0 0 24px!important;max-width:calc((100% - var(--gut))/2)}
-  html[data-book] #pane-billing .bill-bar{justify-content:flex-start!important;flex-wrap:wrap;max-width:calc((100% - var(--gut))/2);margin-bottom:28px!important}
-  html[data-book] #pane-billing .plan-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:var(--gut)!important;gap:0 var(--gut)!important}
-  html[data-book] #pane-billing .billing-footer{flex-direction:row!important}
 }
