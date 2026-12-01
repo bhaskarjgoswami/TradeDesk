@@ -997,6 +997,6 @@ html[data-book] .settings-legal button:hover{color:var(--ink)}
   html[data-book] #pane-settings .settings-legal{grid-column:1;grid-row:2;align-self:end;margin-top:12px}
 }
 /* Big monitors: the book stops growing and sits centred, with the top bar lined up to it */
-@media(min-width:1760px){
-  html[data-book] .app>.appbody,html[data-book] .app>.topbar{width:100%;max-width:1680px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+@media(min-width:1520px){
+  html[data-book] .app>.appbody,html[data-book] .app>.topbar{width:100%;max-width:1440px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
 }
