@@ -999,3 +999,13 @@ html[data-book] .settings-legal button:hover{color:var(--ink)}
 @media(min-width:1520px){
   html[data-book] .app>.appbody,html[data-book] .app>.topbar{width:100%;max-width:1440px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
 }
+@media(min-width:1180px){
+  /* Journal: the left page and the day note on the right scroll on their own */
+  html[data-book] .cal-layout.with-panel{align-items:start}
+  html[data-book] .cal-layout.with-panel>.cal-main,html[data-book] .cal-layout.with-panel>.cal-side{max-height:calc(100dvh - var(--cal-off,214px));overflow-y:auto;overscroll-behavior:contain;padding:16px 8px 28px;margin-top:-16px;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)}
+  html[data-book] .cal-layout.with-panel>.cal-main{margin-left:-8px;margin-right:-8px}
+  html[data-book] .cal-side>.cal-panel{position:relative!important;top:auto!important;max-height:none!important;overflow:visible!important;margin:0 auto 12px}
+  html[data-book] .cal-side{padding-top:28px!important}
+}
+html[data-book] .cal-panel .cal-padd+.cal-prows{margin-top:18px}
