@@ -251,3 +251,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 const WS_LEGAL={contact:'Help',privacy:'Privacy Policy',terms:'Terms & Conditions',refunds:'Refunds & Cancellation'};
 document.addEventListener('click',event=>{const b=event.target.closest('[data-legal]');if(!b||!WS_LEGAL[b.dataset.legal])return;event.preventDefault();
   wsShowDialog(esc(WS_LEGAL[b.dataset.legal]),'',`<iframe class="ws-legal-frame" src="/${b.dataset.legal}?embed=1" title="${esc(WS_LEGAL[b.dataset.legal])}"></iframe>`,true);});
+
+// The TradeDesk logo in the top bar goes home (the Journal).
+document.addEventListener('click',event=>{const home=event.target.closest('#tbHome');if(!home)return;event.preventDefault();const nav=document.querySelector('.navitem[data-view="month"]');if(nav)nav.click();else if(typeof setView==='function')setView('month');});
