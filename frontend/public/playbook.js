@@ -62,7 +62,7 @@ function pbRenderCards(plans,archived,presets,cur){
   if(PB.preview&&(cur.item||cur.preset)){
     $('#ws-strategies').innerHTML=`${wsErrorBanner()}<div class="pbc-detail"><button type="button" class="pbc-back" data-pb-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to plans</button><div class="pbv pbc-full">${cur.item?pbPlanView(cur.item):pbPresetView(cur.preset)}</div></div>`;
   }else{
-    $('#ws-strategies').innerHTML=`${wsErrorBanner()}<div class="pbc-page">${section('My plans',newCard+plans.map(pbCard).join(''))}${section('Presets',presets.map(pbPresetCard).join(''))}${section('Archived',archived.map(pbCard).join(''))}</div>`;
+    $('#ws-strategies').innerHTML=`${wsErrorBanner()}<div class="pbc-page"><div class="pbc-col pbc-col-mine">${section('My plans',newCard+plans.map(pbCard).join(''))}${section('Archived',archived.map(pbCard).join(''))}</div><div class="pbc-col pbc-col-presets">${section('Presets',presets.map(pbPresetCard).join(''))}</div></div>`;
   }
   // Full-page plan: the Active switch sits with the header buttons instead of its own band.
   const band=$('#ws-strategies .pbc-full .pbv-active'),acts=$('#ws-strategies .pbc-full .pbv-acts');

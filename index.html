@@ -586,6 +586,31 @@ function armBookOpen(){const ls=document.getElementById('loginScreen'),form=docu
     playBookOpen(a.rect,a.card,a.aside);}).observe(ls,{attributes:true,attributeFilter:['class','style','hidden']});}
 document.addEventListener('DOMContentLoaded',armBookOpen);
 /* Book view: clicking a chapter in Contents turns the current page over the spine to reveal the new one. */
+/* Two-page spread: only the right page turns. It lifts at the spine and lays over to the left;
+   its back shows the new chapter's left page, while the old left page waits underneath until it lands. */
+function bookTurnRightPage(card,main,r){
+  const W=r.width,half=W/2,pad=getComputedStyle(main).padding,top=main.scrollTop;
+  const copy=(left)=>{const src=main.querySelectorAll('canvas'),c=main.cloneNode(true);c.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));c.removeAttribute('id');c.className='leaf-main';
+    c.querySelectorAll('.pane').forEach(pn=>{pn.className=pn.classList.contains('on')?'leaf-pane':'leaf-pane-off';});c.querySelectorAll('.navitem').forEach(n=>n.classList.remove('navitem'));
+    c.querySelectorAll('canvas').forEach((cv,i)=>{try{cv.width=src[i].width;cv.height=src[i].height;cv.getContext('2d').drawImage(src[i],0,0);}catch{}});
+    Object.assign(c.style,{width:W+'px',left:left+'px',padding:pad});return c;};
+  const wrap=document.createElement('div');wrap.className='book-leaf book-turn';wrap.setAttribute('aria-hidden','true');wrap.setAttribute('inert','');
+  Object.assign(wrap.style,{left:r.left+'px',top:r.top+'px',width:W+'px',height:r.height+'px'});
+  const still=document.createElement('div');still.className='turn-still';still.style.width=half+'px';const c1=copy(0);still.append(c1);
+  const leaf=document.createElement('div');leaf.className='turn-leaf';Object.assign(leaf.style,{left:half+'px',width:half+'px'});
+  const front=document.createElement('div');front.className='turn-face turn-front';const c2=copy(-half);const fShade=document.createElement('i');fShade.className='turn-shade';front.append(c2,fShade);
+  const back=document.createElement('div');back.className='turn-face turn-back';const bShade=document.createElement('i');bShade.className='turn-shade';back.append(bShade);
+  const spine=document.createElement('div');spine.className='turn-spine';
+  leaf.append(front,back);wrap.append(still,spine,leaf);document.body.append(wrap);
+  c1.scrollTop=c2.scrollTop=top;
+  // once the new chapter has rendered, print its left page on the back of the turning leaf
+  setTimeout(()=>{const c3=copy(0);back.prepend(c3);c3.scrollTop=main.scrollTop;},0);
+  const dur=820,ease='cubic-bezier(.42,.04,.22,1)';
+  leaf.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],{duration:dur,easing:ease,fill:'forwards'});
+  fShade.animate([{opacity:0},{opacity:.5}],{duration:dur/2,easing:'ease-in',fill:'forwards'});
+  bShade.animate([{opacity:.5},{opacity:.5,offset:.5},{opacity:0}],{duration:dur,easing:ease,fill:'forwards'});
+  setTimeout(()=>wrap.remove(),dur+30);
+}
 function armPageTurn(){document.addEventListener('click',e=>{
   const nav=e.target.closest('.navitem[data-view]');if(!nav||!document.documentElement.hasAttribute('data-book'))return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:980px)').matches)return;
@@ -593,6 +618,7 @@ function armPageTurn(){document.addEventListener('click',e=>{
   if(nav.classList.contains('on'))return;
   document.querySelectorAll('.book-leaf').forEach(l=>l.remove());
   const r=card.getBoundingClientRect();
+  if(matchMedia('(min-width:1180px)').matches){bookTurnRightPage(card,main,r);return;}
   // Three-fold: the old page splits into three panels that fold up accordion-style towards the spine.
   const leaf=document.createElement('div');leaf.className='book-leaf book-fold';leaf.setAttribute('aria-hidden','true');leaf.setAttribute('inert','');
   Object.assign(leaf.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});

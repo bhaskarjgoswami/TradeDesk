@@ -662,3 +662,261 @@ html[data-book] .app.collapsed .navitem .nav-badge{display:none!important}
 .nav-tip::before{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;background:inherit;transform:translateY(-50%) rotate(45deg);border-radius:1px}
 [data-theme="dark"] .nav-tip{background:#ededee;color:#16171a}
 @keyframes navTip{from{opacity:0;margin-left:-4px}to{opacity:1;margin-left:0}}
+
+/* ---------- Contents as divider tabs on the right edge (desktop book view) ---------- */
+@media(min-width:981px){
+  html[data-book] .appbody{padding:7px 0 7px 7px!important}
+  html[data-book] .appbody::after{display:none}
+  html[data-book] .content-card{border-radius:14px!important;background:var(--paper)!important;box-shadow:none!important}
+  html[data-book] .app .sidebar,html[data-book] .app.collapsed .sidebar{order:2;width:46px!important;padding:26px 0 26px!important;background:transparent!important;border-radius:0;overflow:visible;position:relative;z-index:2;margin-left:-4px}
+  html[data-book] .sidebar .side-h,html[data-book] .sidebar .sidefoot,html[data-book] .sidebar #drawerClose{display:none!important}
+  html[data-book] .sidebar nav{display:flex;flex-direction:column;height:100%}
+  html[data-book] .sidebar .navitem{--tab:#ece3dc;--tab-ink:#6d625a;
+    writing-mode:vertical-rl;flex:1 1 0;max-height:150px;min-height:92px;width:42px;margin:-8px 0 0!important;padding:16px 0!important;
+    display:flex;align-items:center;justify-content:center;gap:0;font-size:11px!important;font-weight:600!important;letter-spacing:1.6px;text-transform:uppercase;
+    background:var(--tab)!important;color:var(--tab-ink)!important;border:0!important;border-radius:0 13px 13px 0!important;
+    box-shadow:inset 7px 0 8px -6px rgba(0,0,0,.18),0 -3px 6px -3px rgba(0,0,0,.18)!important;position:relative;white-space:nowrap;
+    transition:width .18s ease,background .18s ease,color .18s ease}
+  html[data-book] .sidebar .navitem .ic,html[data-book] .sidebar .navitem::after{display:none!important}
+  html[data-book] .sidebar .navitem:hover{padding-left:0!important;width:46px}
+  html[data-book] .sidebar .navitem[data-view="month"]{flex:0 0 58px;min-height:58px;margin-top:0!important;font-size:0!important;--tab:#b8a797;--tab-ink:#fff}
+  html[data-book] .sidebar .navitem[data-view="month"]::before{content:""!important;display:block!important;width:18px;height:18px;background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2.5 11h2.7v9.5h5.3v-6h3v6h5.3V11h2.7z'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2.5 11h2.7v9.5h5.3v-6h3v6h5.3V11h2.7z'/%3E%3C/svg%3E") center/contain no-repeat}
+  html[data-book] .sidebar .navitem[data-view="trades"]{--tab:#ecd9cf;--tab-ink:#7a5646}
+  html[data-book] .sidebar .navitem[data-view="performance"]{--tab:#c9b29d;--tab-ink:#4f4036}
+  html[data-book] .sidebar .navitem[data-view="edge"]{--tab:#efe4c8;--tab-ink:#6e5d30}
+  html[data-book] .sidebar .navitem[data-view="news"]{--tab:#cfdccf;--tab-ink:#44594a}
+  html[data-book] .sidebar .navitem[data-view="focus"]{--tab:#cdd8e3;--tab-ink:#3f5468}
+  /* the open chapter's tab is part of the page */
+  html[data-book] .sidebar .navitem.on{--tab:var(--paper);--tab-ink:var(--ink);width:46px;z-index:3;box-shadow:2px 0 6px -2px rgba(0,0,0,.12)!important}
+  html[data-book] .sidebar .navitem[data-view="month"].on{--tab-ink:var(--accent-c)}
+  html[data-book] .sidebar .navitem:focus-visible{outline:2px solid var(--accent-c);outline-offset:-3px}
+  html[data-book] .sidebar .nav-badge{writing-mode:horizontal-tb;margin:8px 0 0!important;min-width:18px;height:18px;font-size:10px;letter-spacing:0;padding:0 5px;display:inline-grid;place-items:center;border-radius:999px}
+  html[data-book] .sidebar .nav-badge[hidden]{display:none!important}
+  html[data-book][data-theme="dark"] .sidebar .navitem{--tab:#2c2a29;--tab-ink:#b9b2ab}
+  html[data-book][data-theme="dark"] .sidebar .navitem[data-view="month"]{--tab:#5a4f46;--tab-ink:#f3ede7}
+  html[data-book][data-theme="dark"] .sidebar .navitem[data-view="trades"]{--tab:#3d2f29;--tab-ink:#e0bfae}
+  html[data-book][data-theme="dark"] .sidebar .navitem[data-view="performance"]{--tab:#45392f;--tab-ink:#e2cdb9}
+  html[data-book][data-theme="dark"] .sidebar .navitem[data-view="edge"]{--tab:#3d3524;--tab-ink:#e6d6a6}
+  html[data-book][data-theme="dark"] .sidebar .navitem[data-view="news"]{--tab:#2c3a30;--tab-ink:#b7d0bc}
+  html[data-book][data-theme="dark"] .sidebar .navitem[data-view="focus"]{--tab:#2b3846;--tab-ink:#b6c8da}
+  html[data-book][data-theme="dark"] .sidebar .navitem.on{--tab:var(--paper);--tab-ink:var(--ink)}
+  html[data-book] .nav-tip{display:none!important}
+  /* home tab: icon pinned to the exact centre in every browser */
+  html[data-book] .sidebar .navitem[data-view="month"]{writing-mode:horizontal-tb;padding:0!important}
+  html[data-book] .sidebar .navitem[data-view="month"]::before{position:absolute;inset:0;margin:auto;transform:translateX(-2px);background:#fff!important}
+  html[data-book] .sidebar .navitem[data-view="month"].on::before{background:var(--accent-c)!important}
+  html[data-book] .app.collapsed .sidebar .navitem:not([data-view="month"]){font-size:11px!important}
+  html[data-book] .app.collapsed .sidebar .nav-badge:not([hidden]){display:inline-grid!important}
+}
+
+/* ---------- Two-page spread (wide screens, book view) ----------
+   Every chapter opens across a left and a right page with a soft spine in the middle.
+   --gut is the gap between the pages; layouts keep content out of it. */
+@media(min-width:1180px){
+  html[data-book]{--gut:112px}
+  /* the spine */
+  html[data-book] .content-card::before{display:block!important;opacity:1!important;content:"";position:absolute;top:0;bottom:0;left:50%;width:120px;transform:translateX(-50%);z-index:4;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(22,23,26,.025) 30%,rgba(22,23,26,.09) 47%,rgba(22,23,26,.16) 50%,rgba(22,23,26,.09) 53%,rgba(22,23,26,.025) 70%,transparent)}
+  html[data-book][data-theme="dark"] .content-card::before{background:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 30%,rgba(0,0,0,.35) 47%,rgba(0,0,0,.55) 50%,rgba(0,0,0,.35) 53%,rgba(0,0,0,.12) 70%,transparent)}
+  /* Journal: the year / month on the left page, the day note on the right */
+  html[data-book] .cal-layout.with-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:var(--gut)!important}
+  html[data-book] .cal-layout.with-panel .cal-panel{width:auto!important;max-width:460px;justify-self:center;align-self:start}
+  html[data-book] .cal-layout:not(.with-panel) .cal-main.cy-mode-year{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start}
+  html[data-book] .cal-layout:not(.with-panel) .cal-main.cy-mode-year .cal-bottom{margin-top:0!important}
+
+  /* Trades: the list on the left page, the picked trade on the right */
+  html[data-book] #ws-trades.tl-has-peek{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start}
+  html[data-book] #ws-trades.tl-has-peek>.ws-header{grid-column:1/-1}
+  html[data-book] #ws-trades.tl-has-peek>.tl-tabs,html[data-book] #ws-trades.tl-has-peek>#tlPanel{grid-column:1}
+  html[data-book] #ws-trades.tl-has-peek>.tl-peek{grid-column:2;grid-row:2/span 2;position:sticky;top:12px;max-height:calc(100dvh - 190px);overflow:auto;overscroll-behavior:contain;padding:2px 4px 24px;scrollbar-width:thin}
+  html[data-book] #ws-trades.tl-has-peek .tl-filters{flex-wrap:wrap}
+  html[data-book] #ws-trades.tl-has-peek .tl-filters .tl-search{flex:1 1 100%}
+  html[data-book] #ws-trades.tl-has-peek .tl-filters label:not(.tl-search){flex:1 1 0}
+  html[data-book] #ws-trades.tl-has-peek .tl-table th:nth-child(4),html[data-book] #ws-trades.tl-has-peek .tl-table td:nth-child(4){display:none}
+  html[data-book] #ws-trades.tl-has-peek .tl-table th,html[data-book] #ws-trades.tl-has-peek .tl-table td{padding-left:10px!important;padding-right:10px!important}
+  html[data-book] #ws-trades .tl-table tr.tl-sel td{background:rgba(45,91,255,.07)!important}
+  html[data-book] #ws-trades .tl-table tr.tl-sel td:first-child{box-shadow:inset 3px 0 0 var(--accent-c)}
+  html[data-book] .tl-peek .td-back,html[data-book] .tl-peek .td-nav{display:none!important}
+  html[data-book] .tl-peek .td-head{flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:12px!important;margin-bottom:14px}
+  html[data-book] .tl-peek .td-head h1{font-size:22px!important}
+  html[data-book] .tl-peek .tf-grid{display:flex!important;flex-direction:column;gap:18px}
+  html[data-book] .tl-peek .tf-right{display:flex;flex-direction:column;gap:18px}
+  html[data-book] .tl-peek .tl-empty{margin-top:40px}
+  /* review queue and the weekly review flow across both pages */
+  html[data-book] #ws-trades:not(.tl-has-peek) #tlPanel:has(.tl-week-nav){columns:2;column-gap:var(--gut)}
+  html[data-book] #tlPanel:has(.tl-week-nav)>*{break-inside:avoid}
+  html[data-book] #tlPanel .tl-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html[data-book] #tlPanel .tl-week-grid{display:block!important}
+  html[data-book] #tlPanel .tl-week-grid>*{margin-bottom:16px;break-inside:avoid}
+
+  /* a trade on its own (and the add / edit form): facts left, charts and review right */
+  html[data-book] #ws-tradeview>.tf-grid,html[data-book] #tlPanel>.tf-grid,html[data-book] #ws-trade .tf-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:var(--gut)!important;align-items:start}
+
+  /* Performance: filters split across the pages, then the report flows left page to right page */
+  html[data-book] #wsFilterForm.ws-filter{display:grid!important;grid-template-columns:1fr 1fr 1.4fr calc(var(--gut) - 36px) 1fr 1fr auto;column-gap:12px;align-items:end}
+  html[data-book] #wsFilterForm>:nth-child(4){grid-column:5}
+  html[data-book] #wsFilterForm>:nth-child(5){grid-column:6}
+  html[data-book] #wsFilterForm>:nth-child(6){grid-column:7}
+  html[data-book] #wsFilterForm .ws-field{width:auto!important;min-width:0}
+  html[data-book] #wsPerfBody{columns:2;column-gap:var(--gut);display:block!important}
+  html[data-book] #wsPerfBody>*{break-inside:avoid;margin-bottom:18px}
+  html[data-book] #wsPerfBody .ws-kpis{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+  html[data-book] #wsPerfBody .ws-grid{display:block!important}
+  html[data-book] #wsPerfBody .ws-grid>*{break-inside:avoid;width:auto!important;margin:0 0 18px!important;display:block}
+  html[data-book] #wsPerfBody .ws-grid>.ws-card{display:block}
+
+  /* Trade plan: plans on the left page, the open plan on the right */
+  html[data-book] .pbc-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start}
+  html[data-book] .pbc-spread>.pbc-page{padding-top:8px}
+  html[data-book] .pbc-spread .pbc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-book] .pbc-spread .pbc-detail{padding-top:0;position:sticky;top:12px}
+  html[data-book] .pbc-spread .pbc-back{display:none}
+  html[data-book] .pbc-spread .pbc.is-open{background:#e9ecfb!important;box-shadow:inset 0 0 0 1.5px var(--accent-c)!important}
+  html[data-book][data-theme="dark"] .pbc-spread .pbc.is-open{background:#262a3d!important}
+  html[data-book] .pbc-blank{min-height:360px;display:grid;place-content:center;text-align:center;gap:6px;color:var(--ink-soft);border:1.5px dashed color-mix(in srgb,var(--ink) 14%,transparent);border-radius:16px;padding:40px}
+  html[data-book] .pbc-blank b{font-size:16px;color:var(--ink)}
+
+  /* News: headlines left, the calendar of events right */
+  html[data-book] .news-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:var(--gut)!important}
+
+  /* Meditation: the scene on the left page, your intent, progress and the kit on the right */
+  html[data-book] #ws-focus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);grid-template-areas:"head head" "hero side" "hero kit";align-items:start}
+  html[data-book] #ws-focus>.med-head{grid-area:head}
+  html[data-book] #ws-focus>.med-top{display:contents}
+  html[data-book] #ws-focus .med-hero{grid-area:hero;width:auto!important}
+  html[data-book] #ws-focus .med-side{grid-area:side;width:auto!important;margin-bottom:22px}
+  html[data-book] #ws-focus>.med-kit{grid-area:kit;margin-top:0!important}
+
+  /* Settings: the sections listed on the left page, the open section on the right */
+  html[data-book] #pane-settings .settings-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start}
+  html[data-book] #pane-settings .settings-tabs{grid-column:1;grid-row:1/span 9;flex-direction:column!important;align-items:stretch!important;border:0!important;gap:2px;overflow:visible!important}
+  html[data-book] #pane-settings .settings-tabs>button{justify-content:flex-start;text-align:left;height:auto!important;padding:16px 4px!important;font-size:17px!important;font-weight:550;border:0!important;border-bottom:1px solid var(--hair)!important;border-radius:0!important;box-shadow:none!important;color:var(--ink-soft)!important;background:transparent!important}
+  html[data-book] #pane-settings .settings-tabs>button[aria-selected="true"]{color:var(--ink)!important;font-weight:650}
+  html[data-book] #pane-settings .settings-tabs>button[aria-selected="true"]::after{content:"→";margin-left:auto;color:var(--accent-c)}
+  html[data-book] #pane-settings .settings-panel{grid-column:2;width:auto!important;max-width:none!important;padding-left:0!important;padding-right:0!important}
+}
+@media(min-width:1180px){
+  /* spread: soft hairlines instead of heavy black rules, and rules that run edge to edge on each page */
+  html[data-book] .content-card .ws-card,html[data-book] .content-card .ws-kpi,html[data-book] .content-card .cal-year,html[data-book] .content-card .td-left,html[data-book] .content-card .tf-left{border-top-color:var(--hair)!important}
+  html[data-book] #wsPerfBody .ws-kpis{gap:0!important;border-top:1px solid var(--hair)}
+  html[data-book] #wsPerfBody .ws-kpi{border-top:0!important;padding-left:0!important}
+  html[data-book] #wsPerfBody .ws-kpi:nth-child(n+3){border-top:1px solid var(--hair)!important}
+  html[data-book] #wsPerfBody .ws-kpi:nth-child(even){padding-left:24px!important;border-left:1px solid var(--hair)!important}
+  html[data-book] #wsPerfBody .ws-card:not(.ws-kpi){padding-left:0!important;padding-right:0!important}
+  /* filters: left page holds dates + search, right page holds direction, review and Clear; nothing sits on the spine */
+  html[data-book] #wsFilterForm.ws-filter{grid-template-columns:repeat(3,minmax(0,1fr)) var(--gut) repeat(3,minmax(0,1fr))!important;column-gap:0!important}
+  html[data-book] #wsFilterForm>:nth-child(1),html[data-book] #wsFilterForm>:nth-child(2),html[data-book] #wsFilterForm>:nth-child(4),html[data-book] #wsFilterForm>:nth-child(5){margin-right:14px!important}
+  html[data-book] #wsFilterForm>:nth-child(4){grid-column:5!important}
+  html[data-book] #wsFilterForm>:nth-child(5){grid-column:6!important}
+  html[data-book] #wsFilterForm>:nth-child(6){grid-column:7!important;justify-self:end}
+}
+@media(min-width:1180px){
+  /* Performance: numbers and the equity curve on the left page, the breakdowns on the right */
+  html[data-book] #wsPerfBody .ws-grid>:first-child{break-after:column}
+}
+@media(min-width:1180px){
+  /* the spine reuses the old running-header slot: no text on it */
+  html[data-book] .app .content-card::before{content:""!important;font-size:0!important;top:0!important;bottom:0!important;left:50%!important;right:auto!important}
+}
+@media(min-width:1180px){
+  /* Trade plan cards: two per page, none on the spine */
+  html[data-book] .pbc-page .pbc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) calc(var(--gut) - 32px) minmax(0,1fr) minmax(0,1fr)!important;column-gap:16px!important}
+  html[data-book] .pbc-page .pbc-grid>:nth-child(4n+1){grid-column:1}
+  html[data-book] .pbc-page .pbc-grid>:nth-child(4n+2){grid-column:2}
+  html[data-book] .pbc-page .pbc-grid>:nth-child(4n+3){grid-column:4}
+  html[data-book] .pbc-page .pbc-grid>:nth-child(4n+4){grid-column:5}
+}
+@media(min-width:1180px){
+  /* the gutter is blank paper: any rule that spans the spread breaks at the spine */
+  html[data-book] .app .content-card::before{
+    background:linear-gradient(90deg,transparent,rgba(22,23,26,.025) 30%,rgba(22,23,26,.09) 47%,rgba(22,23,26,.16) 50%,rgba(22,23,26,.09) 53%,rgba(22,23,26,.025) 70%,transparent),
+               linear-gradient(90deg,transparent 18%,var(--paper) 18%,var(--paper) 82%,transparent 82%)!important}
+  html[data-book][data-theme="dark"] .app .content-card::before{
+    background:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 30%,rgba(0,0,0,.35) 47%,rgba(0,0,0,.55) 50%,rgba(0,0,0,.35) 53%,rgba(0,0,0,.12) 70%,transparent),
+               linear-gradient(90deg,transparent 18%,var(--paper) 18%,var(--paper) 82%,transparent 82%)!important}
+}
+/* single right-page turn on the two-page spread */
+.book-turn{position:fixed;z-index:40;pointer-events:none;perspective:2600px;perspective-origin:50% 50%}
+.book-turn .leaf-pane{display:block}.book-turn .leaf-pane-off{display:none}
+.book-turn .leaf-main{position:absolute;top:0;bottom:0;overflow:hidden;box-sizing:border-box}
+.turn-still{position:absolute;top:0;bottom:0;left:0;overflow:hidden;background:var(--paper,#fff);border-radius:14px 0 0 14px}
+.turn-leaf{position:absolute;top:0;bottom:0;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.turn-face{position:absolute;inset:0;overflow:hidden;background:var(--paper,#fff);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.turn-front{border-radius:0 14px 14px 0;box-shadow:-2px 0 18px rgba(22,23,26,.12)}
+.turn-back{border-radius:14px 0 0 14px;transform:rotateY(180deg)}
+.turn-shade{position:absolute;inset:0;opacity:0;pointer-events:none}
+.turn-front .turn-shade{background:linear-gradient(90deg,rgba(22,23,26,.35),rgba(22,23,26,.08) 45%,rgba(255,255,255,.06) 80%,rgba(22,23,26,.18))}
+.turn-back .turn-shade{background:linear-gradient(270deg,rgba(22,23,26,.4),rgba(22,23,26,.06) 50%,transparent)}
+.turn-spine{position:absolute;top:0;bottom:0;left:50%;width:120px;transform:translateX(-50%);z-index:1;
+  background:linear-gradient(90deg,transparent,rgba(22,23,26,.025) 30%,rgba(22,23,26,.09) 47%,rgba(22,23,26,.16) 50%,rgba(22,23,26,.09) 53%,rgba(22,23,26,.025) 70%,transparent)}
+.turn-leaf{z-index:2}
+@media(min-width:1180px){
+  html[data-book] #wsPerfBody.perf-spread{columns:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start}
+  html[data-book] #wsPerfBody .perf-page>*{margin:0 0 18px!important;width:auto!important}
+}
+/* Settings as the last divider tab */
+@media(min-width:981px){
+  html[data-book] .sidebar .nav-account{display:contents!important}
+  html[data-book] .sidebar .nav-account>.navitem:not([data-view="settings"]){display:none!important}
+  html[data-book] .sidebar .navitem[data-view="settings"]{--tab:#ddd6e8;--tab-ink:#54476a}
+  html[data-book][data-theme="dark"] .sidebar .navitem[data-view="settings"]{--tab:#322c3d;--tab-ink:#cbbfdc}
+  html[data-book] .sidebar .navitem[data-view="settings"].on{--tab:var(--paper);--tab-ink:var(--ink)}
+}
+@media(min-width:1180px){
+  /* Trade plan: My plans (and Archived) on the left page, Presets on the right */
+  html[data-book] .pbc-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start;grid-auto-flow:row dense}
+  html[data-book] .pbc-page>.pbc-sec{grid-column:1}
+  html[data-book] .pbc-page>.pbc-sec:nth-child(2){grid-column:2;grid-row:1/span 2}
+  html[data-book] .pbc-page .pbc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:16px!important}
+  html[data-book] .pbc-page .pbc-grid>*{grid-column:auto!important}
+}
+/* plan list columns: one list outside the spread keeps the old order (mine, presets, archived) */
+.pbc-page{display:flex;flex-direction:column}
+.pbc-col{display:contents}
+.pbc-col-mine>.pbc-sec+.pbc-sec{order:3}
+.pbc-col-presets>.pbc-sec{order:2}
+@media(min-width:1180px){
+  /* each page of the Trade plan spread scrolls on its own */
+  html[data-book] .pbc-page{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:stretch;padding-bottom:0!important}
+  html[data-book] .pbc-page>.pbc-col{display:block;grid-row:1;max-height:calc(100dvh - 342px);overflow-y:auto;overscroll-behavior:contain;padding:0 4px 24px;margin:0 -4px;scrollbar-width:thin}
+  html[data-book] .pbc-page>.pbc-col-mine{grid-column:1}
+  html[data-book] .pbc-page>.pbc-col-presets{grid-column:2}
+  html[data-book] .pbc-page>.pbc-col>.pbc-sec{grid-column:auto!important;grid-row:auto!important}
+  html[data-book] #pane-edge .settings-panel,html[data-book] #ws-edge .settings-card{padding-bottom:0!important}
+}
+@media(min-width:1180px){
+  html[data-book] .pbc-page>.pbc-col{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent)}
+}
+@media(min-width:1180px){
+  /* Settings: each page scrolls on its own */
+  html[data-book] #pane-settings .settings-card{padding-bottom:0!important;margin-bottom:0!important}
+  html[data-book] #pane-settings .settings-tabs,html[data-book] #pane-settings .settings-panel{max-height:calc(100dvh - 266px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:24px!important;
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent)}
+  html[data-book] #pane-settings .settings-panel{padding-right:6px!important}
+}
+@media(min-width:1180px){
+  html[data-book] #pane-settings .settings-tabs{grid-row:1!important}
+  html[data-book] #pane-settings .settings-panel{grid-row:1!important}
+  html[data-book] #pane-settings .settings-card{row-gap:0!important;grid-template-rows:auto}
+}
+/* Trades: All trades / To review / Weekly review stay pinned while the list scrolls */
+html[data-book] #ws-trades .tl-tabs{position:sticky;top:0;z-index:3;background:var(--paper);margin-top:-6px;padding-top:6px}
+html[data-book] #ws-trades .tl-tabs{box-shadow:0 -60px 0 var(--paper)}
+html[data-book] #ws-trades .tl-tabs{top:-6px;margin-top:-12px;padding-top:12px}
+@media(min-width:1180px){
+  /* Performance: each page scrolls on its own */
+  html[data-book] #wsPerfBody.perf-spread .perf-page{max-height:calc(100dvh - 312px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 6px 24px 0;
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent)}
+  html[data-book] #ws-performance{padding-bottom:0!important}
+}
+html[data-book] #ws-trades .tl-tabs{background:var(--paper)!important}
+@media(min-width:1180px){
+  html[data-book] #wsPerfBody.perf-spread .perf-page,html[data-book] .pbc-page>.pbc-col,html[data-book] #pane-settings .settings-tabs,html[data-book] #pane-settings .settings-panel{
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)!important;mask-image:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)!important;padding-top:10px}
+  /* Meditation: the scene stays on the left page; intent, progress and the toolkit scroll on the right */
+  html[data-book] #ws-focus{height:calc(100dvh - 128px);grid-template-rows:auto auto minmax(0,1fr);padding-bottom:0!important;overflow:hidden}
+  html[data-book] #ws-focus>.med-kit{min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:10px 6px 24px 0;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)}
+}
