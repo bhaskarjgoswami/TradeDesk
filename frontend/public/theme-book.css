@@ -733,7 +733,7 @@ html[data-book] .app.collapsed .navitem .nav-badge{display:none!important}
   html[data-book] #ws-trades.tl-has-peek .tl-filters{flex-wrap:wrap}
   html[data-book] #ws-trades.tl-has-peek .tl-filters .tl-search{flex:1 1 100%}
   html[data-book] #ws-trades.tl-has-peek .tl-filters label:not(.tl-search){flex:1 1 0}
-  html[data-book] #ws-trades.tl-has-peek .tl-table th:nth-child(4),html[data-book] #ws-trades.tl-has-peek .tl-table td:nth-child(4){display:none}
+  html[data-book] #ws-trades.tl-has-peek .tl-table th:nth-child(5),html[data-book] #ws-trades.tl-has-peek .tl-table td:nth-child(5){display:none}
   html[data-book] #ws-trades.tl-has-peek .tl-table th,html[data-book] #ws-trades.tl-has-peek .tl-table td{padding-left:10px!important;padding-right:10px!important}
   html[data-book] #ws-trades .tl-table tr.tl-sel td{background:rgba(45,91,255,.07)!important}
   html[data-book] #ws-trades .tl-table tr.tl-sel td:first-child{box-shadow:inset 3px 0 0 var(--accent-c)}
@@ -939,9 +939,9 @@ html[data-book] #ws-trades .tl-tabs{background:var(--paper)!important}
 @media(min-width:1180px){
   /* Trades table: Date, Instrument, Direction on the left page; Setup onwards on the right, a blank column on the spine */
   html[data-book] #ws-trades:not(.tl-has-peek) .tl-table,html[data-book] #ws-trades:not(.tl-has-peek) .tl-table thead,html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tbody{display:block;width:100%!important}
-  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr{display:grid;grid-template-columns:1.1fr 1fr .9fr calc(var(--gut) - 36px) 1.1fr .8fr .5fr .6fr;align-items:center}
-  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>:nth-child(n+4){grid-column:auto}
-  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>:nth-child(4){grid-column:5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr{display:grid;grid-template-columns:1.1fr 1fr .9fr .8fr calc(var(--gut) - 36px) 1.4fr 1fr .6fr .8fr;align-items:center}
+  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>:nth-child(n+5){grid-column:auto}
+  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>:nth-child(5){grid-column:6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>*{min-width:0;align-self:stretch;display:flex;align-items:center}
   html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>.right{justify-content:flex-end}
   html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>.center{justify-content:center}
