@@ -122,3 +122,6 @@ function tlRenderWeek(){const panel=$('#tlPanel'),range=tlWeekRange(TL.weekOffse
       if(note)await wsApi('items/'+note.id,'PUT',{...payload,revision:note.revision});else await wsApi('items','POST',{...payload,clientId:crypto.randomUUID()});
       await wsReload('note');status.textContent='Saved';}
     catch(err){status.textContent=(err&&err.message)||'Could not save. Try again.';}};}
+
+// Open one trade in the Trades > To review flow (used by the Journal day note's Review button).
+window.tlOpenReview=function(id){if(typeof tdCanLeave==='function'&&!tdCanLeave())return;TL.tab='review';TL.skipped.clear();if(typeof setView==='function')setView('trades');renderTradesList();tlFocusReview(id);};

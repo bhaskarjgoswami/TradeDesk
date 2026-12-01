@@ -1159,3 +1159,9 @@ textarea.pbv-input{resize:vertical;min-height:72px;line-height:1.5}
 ::-webkit-scrollbar{width:8px;height:8px;background:transparent}
 ::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
 :hover::-webkit-scrollbar-thumb{background:rgba(120,122,130,.45)}
+/* Journal day note: Review button at the end of each trade row */
+.cal-review-btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px;font:inherit;font-size:11px;font-weight:600;color:var(--txt);cursor:pointer;white-space:nowrap}
+.cal-review-btn:hover{border-color:var(--accent);color:var(--accent)}
+.cal-review-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cal-reviewed{color:var(--grn,#1c6b3c);font-weight:700;font-size:13px}
+.cal-ptable .cal-rv{width:1%;padding-left:10px}

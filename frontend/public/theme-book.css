@@ -1010,3 +1010,5 @@ html[data-book] .settings-legal button:hover{color:var(--ink)}
   html[data-book] .cal-side{padding-top:28px!important}
 }
 html[data-book] .cal-panel .cal-padd+.cal-prows{margin-top:18px}
+html[data-book] .cal-panel .cal-review-btn{border:1px solid rgba(47,42,20,.35)!important;background:transparent!important;color:var(--note-ink)!important;border-radius:999px!important;padding:3px 10px!important}
+html[data-book] .cal-panel .cal-review-btn:hover{background:rgba(47,42,20,.85)!important;color:var(--note)!important}
