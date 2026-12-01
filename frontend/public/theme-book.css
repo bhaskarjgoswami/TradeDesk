@@ -1031,3 +1031,17 @@ html[data-book] .cal-panel .cal-ptable th{letter-spacing:.08em!important}
   html[data-book] #ws-tradeview>.td-head>.ws-actions{margin-left:auto;flex-wrap:nowrap}
   html[data-book] #ws-tradeview>.tf-grid{--tf-off:250px}
 }
+/* Month calendar: square day tiles, like the year heatmap */
+html[data-book] .cal-grid .cal-day,html[data-book] .cal-grid .cal-day.out,html[data-book] .cal-grid .cal-day.pos,html[data-book] .cal-grid .cal-day.neg{aspect-ratio:1/1;min-height:0!important;height:auto;align-self:start}
+@media(min-width:1180px){
+  /* Month view with the day note closed: calendar on the left page, month summary on the right */
+  html[data-book] .cal-layout:not(.with-panel) .cal-main.cy-mode-month{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start}
+  html[data-book] .cal-layout:not(.with-panel) .cal-main.cy-mode-month>.cal-year{grid-column:1/-1}
+  html[data-book] .cal-layout:not(.with-panel) .cal-main.cy-mode-month>.cal-card{grid-column:1}
+  html[data-book] .cal-layout:not(.with-panel) .cal-main.cy-mode-month>.cal-bottom{grid-column:2;grid-row:2;margin-top:0!important}
+}
+/* Week column stays as short as a square tile: the WEEK header already labels it */
+html[data-book] .cal-grid .cal-wkcell{align-self:center;padding:2px 0 2px 8px!important;min-height:0!important}
+html[data-book] .cal-grid .cal-wkcell-label{display:none!important}
+html[data-book] .cal-grid .cal-wkcell-count{font-size:10px!important;white-space:nowrap;line-height:1.3}
+html[data-book] .cal-grid .cal-wkcell-val{font-size:14px!important;line-height:1.2;white-space:nowrap}
