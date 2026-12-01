@@ -963,3 +963,9 @@ html[data-book] dialog.td-confirm[open]{position:fixed!important;inset:0!importa
 html[data-book] dialog.td-confirm .td-confirm-actions{justify-content:center}
 
 html:not([data-book]) .cal-head .cy-switch{display:none}
+/* Trades: heading paints above the pinned tabs' paper mask so it is not covered */
+html[data-book] #ws-trades>.ws-header{position:relative;z-index:4}
+/* Journal: Year/Month toggle sits at the right edge of the left page */
+@media(min-width:1180px){
+  html[data-book] .cal-head .cal-title{flex-direction:row!important;align-items:center!important;justify-content:space-between;flex:0 0 calc((100% - var(--gut))/2);min-width:0}
+}
