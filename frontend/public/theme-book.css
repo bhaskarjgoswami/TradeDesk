@@ -938,3 +938,29 @@ html[data-book] #ws-trades .tl-tabs{background:var(--paper)!important}
   html[data-book] #wsPerfBody .ws-kpi .ws-value{font-size:22px!important;letter-spacing:-.6px!important;margin:6px 0 4px!important;white-space:nowrap}
   html[data-book] #wsPerfBody .ws-kpi .ws-foot{font-size:11px!important;line-height:1.35}
 }
+@media(min-width:1180px){
+  /* Trades table: Date, Instrument, Direction on the left page; Setup onwards on the right, a blank column on the spine */
+  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table,html[data-book] #ws-trades:not(.tl-has-peek) .tl-table thead,html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tbody{display:block;width:100%!important}
+  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr{display:grid;grid-template-columns:1.1fr 1fr .9fr calc(var(--gut) - 36px) 1.1fr .8fr .5fr .6fr;align-items:center}
+  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>:nth-child(n+4){grid-column:auto}
+  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>:nth-child(4){grid-column:5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>*{min-width:0;align-self:stretch;display:flex;align-items:center}
+  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>.right{justify-content:flex-end}
+  html[data-book] #ws-trades:not(.tl-has-peek) .tl-table tr>.center{justify-content:center}
+}
+@media(min-width:1180px){
+  /* Add trade, Edit trade and Review trade: each page scrolls on its own */
+  html[data-book] #ws-trade .tf-grid,html[data-book] #ws-tradeview>.tf-grid,html[data-book] #tlPanel>.tf-grid{align-items:start}
+  html[data-book] #ws-trade .tf-grid>.tf-left,html[data-book] #ws-trade .tf-grid>.tf-right,
+  html[data-book] #ws-tradeview>.tf-grid>.td-left,html[data-book] #ws-tradeview>.tf-grid>.tf-right,
+  html[data-book] #tlPanel>.tf-grid>.td-left,html[data-book] #tlPanel>.tf-grid>.tf-right{grid-row:1;max-height:calc(100dvh - var(--tf-off,330px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:10px 6px 24px 0!important;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)}
+  html[data-book] #ws-trade .tf-grid>.tf-left,html[data-book] #ws-tradeview>.tf-grid>.td-left,html[data-book] #tlPanel>.tf-grid>.td-left{grid-column:1}
+  html[data-book] #ws-trade .tf-grid>.tf-right,html[data-book] #ws-tradeview>.tf-grid>.tf-right,html[data-book] #tlPanel>.tf-grid>.tf-right{grid-column:2}
+  html[data-book] #ws-trade,html[data-book] #ws-tradeview{padding-bottom:0!important}
+  html[data-book] #tlPanel>.tf-grid{--tf-off:446px}
+  html[data-book] #ws-tradeview>.tf-grid{--tf-off:300px}
+}
+/* confirm dialogs sit in the middle of the screen */
+html[data-book] dialog.td-confirm[open]{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content!important;width:fit-content!important;text-align:center}
+html[data-book] dialog.td-confirm .td-confirm-actions{justify-content:center}
