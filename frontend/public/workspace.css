@@ -1153,3 +1153,9 @@ textarea.pbv-input{resize:vertical;min-height:72px;line-height:1.5}
 .settings-legal button:hover{color:var(--txt);text-decoration:underline;text-underline-offset:3px}
 .settings-legal button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .ws-legal-frame{display:block;width:100%;height:min(70vh,640px);border:0;border-radius:10px;background:#fff}
+/* Scrollbars stay invisible until the pointer is over the area that scrolls. Width is kept, so nothing shifts. */
+*{scrollbar-width:thin!important;scrollbar-color:transparent transparent!important}
+*:hover{scrollbar-color:rgba(120,122,130,.45) transparent!important}
+::-webkit-scrollbar{width:8px;height:8px;background:transparent}
+::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
+:hover::-webkit-scrollbar-thumb{background:rgba(120,122,130,.45)}
