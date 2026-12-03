@@ -1205,3 +1205,15 @@ html[data-book] .cal-side .cal-panel .cal-pwd{border-top:0;border-bottom:1px sol
   html[data-book] .cal-dayhead .cal-arrow{width:38px!important;height:38px!important;border-radius:50%!important;font-size:18px!important;line-height:1!important;display:inline-grid!important;place-items:center}
 }
 html[data-book] .cal-side .cal-panel .cal-phead .cal-arrow{border-radius:50%!important}
+@media(min-width:1180px){
+  html[data-book] .cal-side .cal-panel>.cal-pbox{justify-self:stretch;text-align:left}
+  html[data-book] .cal-side .cal-panel>.cal-ptop{border-left:0!important;border-right:1.5px solid var(--ink)!important;padding:18px 16px 6px 13.5px!important}
+}
+@media(min-width:1180px){html[data-book] .cal-dayhead .cal-phead .cal-arrow.cal-pclose{display:none!important}}
+@media(min-width:1180px){
+  html[data-book] .cal-side .cal-panel>.cal-pbox{align-self:start!important;padding:6px 12px 3px!important;line-height:18px}
+  html[data-book] .cal-side .cal-panel>.cal-pfilter{align-self:start;align-items:flex-start!important}
+  html[data-book] .cal-side .cal-panel>.cal-pfilter .cal-tabs{padding:0!important;margin:0!important}
+  html[data-book] .cal-side .cal-panel>.cal-pfilter .cal-tabs button{line-height:18px!important;padding:6px 7px 3px!important;height:auto!important}
+}
+@media(min-width:1180px){html[data-book] .cal-side .cal-panel>.cal-pfilter .cal-tabs{overflow:visible!important}}
