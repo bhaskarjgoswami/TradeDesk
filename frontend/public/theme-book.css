@@ -1136,3 +1136,12 @@ html[data-book] .cal-side .cal-panel>#calTrades{flex:1 1 auto;min-height:96px;ov
 }
 @media(max-width:1179px){html[data-book] .cal-side .cal-panel{overflow:hidden!important}}
 html[data-book] .cal-side .cal-panel>.cal-pbox{align-self:flex-start}
+/* Day panel header (from Figma 2:2): big day number left, weekday + month underlined beside it, arrows on the same row */
+html[data-book] .cal-side .cal-panel .cal-phead{grid-template-columns:1fr 28px 28px;gap:10px 6px;align-items:center}
+html[data-book] .cal-side .cal-panel .cal-phead h2{grid-column:1;grid-row:1}
+html[data-book] .cal-side .cal-panel .cal-phead [data-cal-step="-1"]{grid-column:2;grid-row:1}
+html[data-book] .cal-side .cal-panel .cal-phead [data-cal-step="1"]{grid-column:3;grid-row:1}
+html[data-book] .cal-side .cal-panel .cal-phead .cal-this,html[data-book] .cal-side .cal-panel .cal-phead .cal-pclose{grid-row:2}
+html[data-book] .cal-side .cal-panel .cal-pbig{gap:18px;align-items:flex-end}
+html[data-book] .cal-side .cal-panel .cal-pday{order:-1;line-height:.8!important;padding-top:10px}
+html[data-book] .cal-side .cal-panel .cal-pwd{border-top:0;border-bottom:1px solid var(--ink);padding:0 0 15px;margin:0}
