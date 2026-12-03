@@ -1151,3 +1151,4 @@ html[data-book] .cal-side .cal-panel .cal-pwd{border-top:0;border-bottom:1px sol
   html[data-book] .cal-side-actions{display:flex;justify-content:center;gap:10px;padding:14px 0 4px}
   html[data-book] .cal-side>.cal-panel{max-height:calc(100dvh - var(--cal-off,214px) - 108px)!important}
 }
+@media(min-width:1180px){html[data-book] .cal-side .cal-panel .cal-padd{display:none!important}}
