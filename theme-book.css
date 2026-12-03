@@ -1182,3 +1182,20 @@ html[data-book] .cal-side .cal-panel .cal-pwd{border-top:0;border-bottom:1px sol
   html[data-book] .cal-side .cal-panel>.cal-pbox{margin-top:6px}
 }
 @media(min-width:1180px){html[data-book] .cal-layout.with-panel>.cal-side{padding-left:0!important;padding-right:0!important}}
+/* Journal spread: Summary figures stacked down the left of the panel, filters and trades to the right */
+@media(min-width:1180px){
+  html[data-book] .cal-layout.with-panel .cal-side>.cal-panel{display:grid!important;grid-template-columns:140px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:28px;align-content:start}
+  html[data-book] .cal-side .cal-panel>.cal-pbox{grid-column:1;grid-row:1;align-self:start;justify-self:start;margin-top:0}
+  html[data-book] .cal-side .cal-panel>.cal-ptop{grid-column:1;grid-row:2;align-self:start;display:grid!important;grid-template-columns:1fr!important;row-gap:22px;padding:18px 0 6px 16px!important;margin:0!important}
+  html[data-book] .cal-side .cal-panel>.cal-pfilter{grid-column:2;grid-row:1;flex-wrap:wrap;margin:0 0 10px}
+  html[data-book] .cal-side .cal-panel>.cal-pfilter #calSearch{flex:1 1 120px;min-width:0}
+  html[data-book] .cal-side .cal-panel>#calTrades{grid-column:2;grid-row:2;min-height:0}
+  html[data-book] .cal-side .cal-panel .cal-ptable td{letter-spacing:.08em!important}
+}
+@media(min-width:1180px){
+  html[data-book] .cal-side .cal-panel>.cal-pfilter{flex-wrap:nowrap!important;gap:8px;align-items:center}
+  html[data-book] .cal-side .cal-panel>.cal-pfilter .cal-tabs{flex:none}
+  html[data-book] .cal-side .cal-panel>.cal-pfilter .cal-tabs button{letter-spacing:.12em;padding:5px 7px 3px!important}
+  html[data-book] .cal-side .cal-panel>.cal-pfilter #calSearch{flex:1 1 60px;width:auto!important;min-width:60px}
+  html[data-book] .cal-side .cal-panel>.cal-pbox{align-self:center}
+}
