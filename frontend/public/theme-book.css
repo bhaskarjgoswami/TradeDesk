@@ -6,7 +6,7 @@
    Left page  = Contents (navigation, numbered chapters).
    Right page = the current chapter on clean paper, with a ribbon bookmark and an elastic band.
    Day details = a card slipped into the page. Editorial serif for headings and big numbers, Inter for UI. */
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&family=Cormorant+Garamond:ital,wght@0,300..600;1,300..600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&family=Josefin+Sans:wght@300..600&family=Cormorant+Garamond:ital,wght@0,300..600;1,300..600&display=swap");
 
 html[data-book]{
   --studio:#e7e5e0;--studio-2:#d9d6cf;--cover:#1c1e23;--cover-2:#2a2d34;--band:#2d5bff;--ribbon:#2d5bff;
@@ -1059,7 +1059,7 @@ html[data-book] .cal-grid .cal-wkcell-val{font-size:14px!important;line-height:1
 html[data-book] .cal-panel .cal-phead{position:relative;display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:0 8px;margin:0 -22px 18px!important;padding:0 22px 16px;border-bottom:1px solid var(--hair)}
 html[data-book] .cal-panel .cal-pstrip{display:block;grid-column:1/-1;margin:0 -22px 18px;padding:10px 0 9px;background:#c63a2e;color:#fff!important;text-align:center;font-size:13px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;position:relative}
 html[data-book] .cal-panel .cal-pstrip::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:8px;background:radial-gradient(circle at 8px 4px,var(--note) 3px,transparent 3.6px) 0 0/16px 8px repeat-x}
-html[data-book] .cal-panel .cal-phead [data-cal-step="-1"]{grid-column:1;grid-row:2}
+html[data-book] .cal-panel .cal-phead [data-cal-step="-1"]{grid-column:2;grid-row:2}
 html[data-book] .cal-panel .cal-phead [data-cal-step="1"]{grid-column:3;grid-row:2}
 html[data-book] .cal-panel .cal-phead h2{grid-column:2;grid-row:2;margin:0!important;display:flex;justify-content:center}
 html[data-book] .cal-panel .cal-plong{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1073,3 +1073,53 @@ html[data-book] .cal-panel .cal-phead .cal-this:hover:not(:disabled){background:
 html[data-book] .cal-panel .cal-phead .cal-this:disabled{display:none}
 html[data-book] .cal-panel .cal-phead .cal-pclose{position:absolute;top:4px;left:12px;width:28px!important;height:28px!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important}
 html[data-book] .cal-panel .cal-ptop{text-align:center}
+
+/* Day panel v2: bullet journal page on dot-grid paper (rule line + big day number, spaced caps, bullet list) */
+html[data-book] .cal-side .cal-panel{--bj:"Josefin Sans","Inter",system-ui,sans-serif;--dot:color-mix(in srgb,var(--ink) 16%,transparent);
+  background:var(--paper) radial-gradient(circle,var(--dot) 1px,transparent 1.3px) 0 0/20px 20px!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 22px 28px!important;font-family:var(--bj)}
+html[data-book] .cal-side .cal-panel *{font-family:var(--bj)!important}
+html[data-book] .cal-side .cal-panel .cal-pstrip{display:none}
+html[data-book] .cal-side .cal-panel .cal-phead{grid-template-columns:1fr auto auto;gap:10px 6px;margin:0 0 22px!important;padding:0 0 4px;border:0}
+html[data-book] .cal-side .cal-panel .cal-phead h2{grid-column:1/-1;grid-row:1;display:block}
+html[data-book] .cal-side .cal-panel .cal-pbig{display:flex;align-items:flex-end;gap:18px;width:100%}
+html[data-book] .cal-side .cal-panel .cal-pwd{flex:1;border-top:1.5px solid var(--ink);padding-top:9px;margin-bottom:6px;gap:3px}
+html[data-book] .cal-side .cal-panel .cal-pwd b{font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+html[data-book] .cal-side .cal-panel .cal-pwd small{font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase}
+html[data-book] .cal-side .cal-panel .cal-pday{font-size:72px;font-weight:300;line-height:.8;letter-spacing:0;padding-top:10px}
+html[data-book] .cal-side .cal-panel .cal-phead [data-cal-step="-1"]{grid-column:2;grid-row:2}
+html[data-book] .cal-side .cal-panel .cal-phead [data-cal-step="1"]{grid-column:3;grid-row:2}
+html[data-book] .cal-side .cal-panel .cal-phead .cal-arrow{width:28px!important;height:28px!important;border-radius:4px!important;font-size:15px!important}
+html[data-book] .cal-side .cal-panel .cal-phead .cal-this{position:static;grid-column:1;grid-row:2;justify-self:start;border:1.5px solid var(--ink)!important;border-radius:0!important;color:var(--ink)!important;font-size:11px!important;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px 2px!important}
+html[data-book] .cal-side .cal-panel .cal-phead .cal-this:hover:not(:disabled){background:var(--ink)!important;color:var(--paper)!important}
+html[data-book] .cal-side .cal-panel .cal-phead .cal-pclose{position:static;grid-column:1;grid-row:2;justify-self:start;color:var(--ink)!important;border-color:var(--hair)!important}
+/* stats: one boxed heading, then three spaced figures */
+html[data-book] .cal-side .cal-panel .cal-pbox{display:inline-block;border:1.5px solid var(--ink);padding:5px 12px 2px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--paper);position:relative;z-index:1}
+html[data-book] .cal-side .cal-panel .cal-ptop{text-align:left;border-left:1.5px solid var(--ink);padding:14px 0 4px 16px;margin:0 0 24px!important}
+html[data-book] .cal-side .cal-panel .cal-ptop .cal-pnet{font-size:28px!important;font-weight:500!important;letter-spacing:0!important}
+html[data-book] .cal-side .cal-panel .cal-ptop .cal-pnet small{font-size:15px}
+html[data-book] .cal-side .cal-panel .cal-ptop b{font-size:21px!important;font-weight:500!important;letter-spacing:0!important}
+html[data-book] .cal-side .cal-panel .cal-pstats span,html[data-book] .cal-side .cal-panel .cal-plabel{font-size:11px!important;letter-spacing:.18em!important;font-weight:400!important}
+/* filters: plain spaced caps, the chosen one boxed */
+html[data-book] .cal-side .cal-panel .cal-pfilter{align-items:center;gap:12px;margin-bottom:12px}
+html[data-book] .cal-side .cal-panel .cal-tabs{gap:4px;border:0!important}
+html[data-book] .cal-side .cal-panel .cal-tabs button{border:1.5px solid transparent!important;border-radius:0!important;background:transparent!important;color:var(--ink)!important;font-size:12px!important;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px 3px!important;box-shadow:none!important}
+html[data-book] .cal-side .cal-panel .cal-tabs button[aria-pressed="true"]{border-color:var(--ink)!important;background:transparent!important;color:var(--ink)!important}
+html[data-book] .cal-side .cal-panel #calSearch{border-bottom:1.5px dotted color-mix(in srgb,var(--ink) 50%,transparent)!important;font-size:13px!important;letter-spacing:.1em;background:transparent!important}
+/* trades: a bullet list, no table lines */
+html[data-book] .cal-side .cal-panel .cal-ptable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html[data-book] .cal-side .cal-panel .cal-ptable td{border:0!important;background:transparent!important;padding-top:9px!important;padding-bottom:7px!important;font-size:13.5px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+html[data-book] .cal-side .cal-panel .cal-ptable td b{font-weight:600}
+html[data-book] .cal-side .cal-panel .cal-ptable td:first-child{padding-left:20px!important;position:relative}
+html[data-book] .cal-side .cal-panel .cal-ptable td:first-child::before{content:"";position:absolute;left:4px;top:50%;width:6px;height:6px;margin-top:-4px;border-radius:50%;background:var(--ink)}
+html[data-book] .cal-side .cal-panel .cal-ptable .cal-missing{display:none}
+html[data-book] .cal-side .cal-panel .cal-ptable tbody tr:hover td{background:color-mix(in srgb,var(--ink) 5%,transparent)!important}
+html[data-book] .cal-side .cal-panel .cal-reviewed{font-size:15px}
+html[data-book] .cal-side .cal-panel .cal-review-btn{border:0!important;border-bottom:1.5px solid var(--ink)!important;border-radius:0!important;padding:2px 0 0!important;font-size:11px!important;letter-spacing:.16em;text-transform:uppercase;background:transparent!important;color:var(--ink)!important}
+html[data-book] .cal-side .cal-panel .cal-review-btn:hover{background:transparent!important;color:var(--accent-c)!important;border-color:var(--accent-c)!important}
+/* add trade: a bullet with a dotted line, like an empty entry */
+html[data-book] .cal-side .cal-panel .cal-padd{display:flex!important;align-items:baseline;gap:10px;width:100%;margin-top:16px;border:0!important;border-radius:0!important;background:transparent!important;padding:8px 4px!important;font-size:12.5px!important;letter-spacing:.16em;text-transform:uppercase;justify-content:flex-start}
+html[data-book] .cal-side .cal-panel .cal-padd::after{content:"";flex:1;border-bottom:1.5px dotted color-mix(in srgb,var(--ink) 45%,transparent)}
+html[data-book] .cal-side .cal-panel .cal-padd:hover{background:transparent!important;color:var(--accent-c)!important}
+html[data-book] .cal-side .cal-panel .cal-pempty{letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+@media(max-width:1100px){html[data-book] .cal-side .cal-panel .cal-phead .cal-this{margin-left:40px}}
+@media(max-width:1100px){html[data-book] .cal-side .cal-panel .cal-ptable td{letter-spacing:.05em!important;font-size:12.5px!important}html[data-book] .cal-side .cal-panel .cal-pfilter{flex-wrap:wrap}html[data-book] .cal-side .cal-panel #calSearch{flex:1 1 100%}}
