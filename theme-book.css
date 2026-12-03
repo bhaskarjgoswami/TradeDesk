@@ -1217,3 +1217,4 @@ html[data-book] .cal-side .cal-panel .cal-phead .cal-arrow{border-radius:50%!imp
 }
 @media(min-width:1180px){html[data-book] .cal-side .cal-panel>.cal-pfilter .cal-tabs{overflow:visible!important}}
 html[data-book] .cal-side .cal-panel .cal-pbox{background:color-mix(in srgb,var(--ink) 7%,var(--paper))!important}
+html[data-book] .cal-side .cal-panel .cal-pbox{background:color-mix(in srgb,#f5c542 30%,var(--paper))!important}html[data-book][data-theme="dark"] .cal-side .cal-panel .cal-pbox{background:color-mix(in srgb,#f5c542 22%,var(--paper))!important}
