@@ -1177,3 +1177,4 @@ a.tb-brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .tl-res.win{color:var(--grn,#1c6b3c)}
 .tl-res.loss{color:var(--red,#b02e22)}
 .tl-res.be,.tl-res.open{color:var(--mut)}
+.cal-pstrip,.cal-pbig{display:none}
