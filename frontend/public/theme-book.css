@@ -1123,3 +1123,6 @@ html[data-book] .cal-side .cal-panel .cal-padd:hover{background:transparent!impo
 html[data-book] .cal-side .cal-panel .cal-pempty{letter-spacing:.12em;text-transform:uppercase;font-size:12px}
 @media(max-width:1100px){html[data-book] .cal-side .cal-panel .cal-phead .cal-this{margin-left:40px}}
 @media(max-width:1100px){html[data-book] .cal-side .cal-panel .cal-ptable td{letter-spacing:.05em!important;font-size:12.5px!important}html[data-book] .cal-side .cal-panel .cal-pfilter{flex-wrap:wrap}html[data-book] .cal-side .cal-panel #calSearch{flex:1 1 100%}}
+/* Journal: $ / R toggle sits beside Year / Month on the left page */
+html[data-book] .cal-head .ws-actions>.cal-seg{display:none!important}
+html[data-book] .cal-tctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
