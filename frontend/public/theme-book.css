@@ -1145,3 +1145,9 @@ html[data-book] .cal-side .cal-panel .cal-phead .cal-this,html[data-book] .cal-s
 html[data-book] .cal-side .cal-panel .cal-pbig{gap:18px;align-items:flex-end}
 html[data-book] .cal-side .cal-panel .cal-pday{order:-1;line-height:.8!important;padding-top:10px}
 html[data-book] .cal-side .cal-panel .cal-pwd{border-top:0;border-bottom:1px solid var(--ink);padding:0 0 15px;margin:0}
+/* Journal (two-page spread): Import / Add trade sit centred under the day panel; header copies and the panel toggle go */
+@media(min-width:1180px){
+  html[data-book] .cal-head .ws-actions [data-ws-action="import"],html[data-book] .cal-head .ws-actions [data-ws-action="cal-add"],html[data-book] #calPanelToggle{display:none!important}
+  html[data-book] .cal-side-actions{display:flex;justify-content:center;gap:10px;padding:14px 0 4px}
+  html[data-book] .cal-side>.cal-panel{max-height:calc(100dvh - var(--cal-off,214px) - 108px)!important}
+}

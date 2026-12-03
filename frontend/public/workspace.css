@@ -1180,3 +1180,4 @@ a.tb-brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .cal-pstrip,.cal-pbig{display:none}
 .cal-pbox{display:none}
 html:not([data-book]) .cal-seg-title{display:none!important}
+.cal-side-actions{display:none}
