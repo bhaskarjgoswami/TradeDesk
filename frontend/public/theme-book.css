@@ -1200,3 +1200,8 @@ html[data-book] .cal-side .cal-panel .cal-pwd{border-top:0;border-bottom:1px sol
   html[data-book] .cal-side .cal-panel>.cal-pfilter #calSearch{flex:1 1 60px;width:auto!important;min-width:60px}
   html[data-book] .cal-side .cal-panel>.cal-pbox{align-self:center}
 }
+@media(min-width:1180px){
+  html[data-book] .cal-dayhead .cal-phead{grid-template-columns:1fr 38px 38px;gap:0 8px}
+  html[data-book] .cal-dayhead .cal-arrow{width:38px!important;height:38px!important;border-radius:50%!important;font-size:18px!important;line-height:1!important;display:inline-grid!important;place-items:center}
+}
+html[data-book] .cal-side .cal-panel .cal-phead .cal-arrow{border-radius:50%!important}
