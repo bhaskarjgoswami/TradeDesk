@@ -1126,3 +1126,13 @@ html[data-book] .cal-side .cal-panel .cal-pempty{letter-spacing:.12em;text-trans
 /* Journal: $ / R toggle sits beside Year / Month on the left page */
 html[data-book] .cal-head .ws-actions>.cal-seg{display:none!important}
 html[data-book] .cal-tctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* Day panel: only the trades list scrolls; date, summary, filters and add button stay put */
+html[data-book] .cal-side .cal-panel{display:flex!important;flex-direction:column}
+html[data-book] .cal-side .cal-panel>*{flex:none}
+html[data-book] .cal-side .cal-panel>#calTrades{flex:1 1 auto;min-height:96px;overflow-y:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px}
+@media(min-width:1180px){
+  html[data-book] .cal-layout.with-panel>.cal-side{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding-bottom:0!important}
+  html[data-book] .cal-side>.cal-panel{max-height:calc(100dvh - var(--cal-off,214px) - 44px)!important;overflow:hidden!important;margin-bottom:0}
+}
+@media(max-width:1179px){html[data-book] .cal-side .cal-panel{overflow:hidden!important}}
+html[data-book] .cal-side .cal-panel>.cal-pbox{align-self:flex-start}
