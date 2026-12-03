@@ -1151,3 +1151,34 @@ html[data-book] .cal-side .cal-panel .cal-pwd{border-top:0;border-bottom:1px sol
   html[data-book] .cal-side>.cal-panel{max-height:calc(100dvh - var(--cal-off,214px) - 108px)!important}
 }
 @media(min-width:1180px){html[data-book] .cal-side .cal-panel .cal-padd{display:none!important}}
+/* Journal spread: the day's date is the right page's header, level with "Journal" and ruled like it */
+@media(min-width:1180px){
+  html[data-book] .cal-head{align-items:center}
+  html[data-book] .cal-dayhead{display:block;flex:0 0 calc((100% - var(--gut))/2);margin-left:auto;position:relative;font-family:"Josefin Sans","Inter",system-ui,sans-serif}
+  html[data-book] .cal-dayhead::after{content:"";position:absolute;left:0;right:0;bottom:-18px;border-bottom:1px solid var(--hair)}
+  html[data-book] .cal-head>.ws-actions{display:none!important}
+  html[data-book] .cal-dayhead *{font-family:inherit!important}
+  html[data-book] .cal-dayhead .cal-phead{display:grid!important;grid-template-columns:1fr 28px 28px;align-items:center;gap:0 6px;margin:0!important;padding:0;border:0}
+  html[data-book] .cal-dayhead .cal-pstrip{display:none}
+  html[data-book] .cal-dayhead h2{grid-column:1;grid-row:1;margin:0!important;display:block;font-size:inherit!important}
+  html[data-book] .cal-dayhead .cal-plong{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html[data-book] .cal-dayhead .cal-pbig{display:flex;align-items:center;gap:14px}
+  html[data-book] .cal-dayhead .cal-pday{order:-1;font-size:48px;font-weight:300;line-height:.8;padding-top:6px;color:var(--ink)}
+  html[data-book] .cal-dayhead .cal-pwd{display:flex;flex-direction:column;gap:3px}
+  html[data-book] .cal-dayhead .cal-pwd b{font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+  html[data-book] .cal-dayhead .cal-pwd small{font-size:11.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+  html[data-book] .cal-dayhead [data-cal-step="-1"]{grid-column:2;grid-row:1}
+  html[data-book] .cal-dayhead [data-cal-step="1"]{grid-column:3;grid-row:1}
+  html[data-book] .cal-dayhead .cal-arrow{width:28px!important;height:28px!important;border-radius:4px!important;font-size:15px!important;background:transparent!important;border:1px solid var(--hair)!important;color:var(--ink)!important}
+  html[data-book] .cal-dayhead .cal-arrow:hover{border-color:var(--ink)!important}
+  html[data-book] .cal-dayhead .cal-pclose{display:none!important}
+  html[data-book] .cal-dayhead .cal-this{grid-column:1;grid-row:1;justify-self:end;margin-right:8px;border:1.5px solid var(--ink)!important;border-radius:0!important;background:transparent!important;color:var(--ink)!important;font-size:11px!important;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px 2px!important}
+  html[data-book] .cal-dayhead .cal-this:disabled{display:none}
+  html[data-book] .cal-side .cal-side-actions .cal-sync{width:40px;height:40px}
+}
+@media(min-width:1180px){
+  html[data-book] .cal-dayhead .cal-pwd{align-items:flex-start;text-align:left;border:0!important;padding:0!important;margin:0!important}
+  html[data-book] .cal-layout.with-panel .cal-side>.cal-panel{max-width:none!important;width:100%!important;justify-self:stretch;padding-left:0!important;padding-right:0!important;background-position:-1px 0!important}
+  html[data-book] .cal-side .cal-panel>.cal-pbox{margin-top:6px}
+}
+@media(min-width:1180px){html[data-book] .cal-layout.with-panel>.cal-side{padding-left:0!important;padding-right:0!important}}
