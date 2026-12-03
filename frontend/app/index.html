@@ -886,7 +886,6 @@ document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('[da
               </div>
             </div>
             <div class="ex-note" id="exNote" role="status"></div>
-            <div class="ex-note">Map and import your broker’s trade history from a CSV, Excel or XML file. <button type="button" class="btn ghost" data-ws-action="import">Import broker trades</button></div>
           </div>
           <div class="set-sec settings-panel" data-settings-panel="data" role="tabpanel" hidden>
             <div class="set-label">Data</div>
@@ -1177,35 +1176,42 @@ const EX_PULL={delta:true};
 // Broker pull/sync buttons only show once exchange keys are saved; checked once per page load.
 window.tdCheckDelta=()=>{const apply=()=>document.querySelectorAll('[data-needs-delta]').forEach(b=>b.hidden=!window.tdDeltaConnected);if(window.tdDeltaConnected!==undefined){apply();return;}if(window.tdDeltaCheck)return;window.tdDeltaCheck=fetch('/api/exchange').then(r=>r.ok?r.json():null).then(r=>{if(r){window.tdDeltaConnected=Boolean(r.has_creds);apply();}}).catch(()=>{}).finally(()=>{window.tdDeltaCheck=null;});};
 function exchangeNote(){
-  const ex=$('#exSelect').value,direct=!!EX_PULL[ex];
-  $('.ex-creds').hidden=!direct;
-  $('#exNote').innerHTML=direct
-    ?'Auto-pull is available for Delta. Use a <b>read-only</b> API key.'
-    :'Import trades using a CSV file or add them manually. Direct API sync is not available for this broker.';
+  const sel=$('#exSelect'),ex=sel.value,direct=!!EX_PULL[ex],name=sel.selectedOptions[0]?.textContent||'this broker';
+  $('.ex-creds').hidden=ex==='other';
+  $('#setDeltaTest').hidden=!direct;
+  $('#exNote').innerHTML=ex==='other'
+    ?'Pick your broker above to add its API key, or import trades from a CSV file.'
+    :direct?'Auto-pull is available for Delta. Use a <b>read-only</b> API key.'
+    :`Use a read-only API key. It is saved securely now; auto-sync for ${esc(name)} is coming soon. Until then, import a CSV from the Trades page.`;
 }
 async function renderExchange(){
   try{
     const r=await(await fetch('/api/exchange')).json();
     window.tdDeltaConnected=Boolean(r.has_creds);window.tdCheckDelta();
-    let chosen=r.has_creds?(r.exchange||'delta'):'other';
+    let chosen=r.has_creds?(r.exchange||'delta'):'delta';
     try{chosen=localStorage.getItem('tj_selected_broker')||chosen;}catch{}
     $('#exSelect').value=chosen;
-    if(!$('#exSelect').value)$('#exSelect').value='other';
-    $('#exKey').value='';$('#exSecret').value='';
+    if(!$('#exSelect').value)$('#exSelect').value='delta';
+  }catch{}
+  exchangeNote();exchangeStatus();
+}
+// Saved-key status for the broker picked in the selector.
+async function exchangeStatus(){const ex=$('#exSelect').value;$('#exKey').value='';$('#exSecret').value='';
+  if(ex==='other'){$('#setDelta').textContent='';return;}
+  try{const r=await(await fetch('/api/exchange?exchange='+encodeURIComponent(ex))).json();if($('#exSelect').value!==ex)return;
     $('#exKey').placeholder=r.has_creds?('Saved · '+r.key_masked):'Enter API key';
     $('#exSecret').placeholder=r.has_creds?'•••••••• (saved)':'Enter API secret';
     $('#setDelta').textContent=r.has_creds?'Credentials saved':'No credentials saved';
-  }catch{}
-  exchangeNote();
+  }catch{$('#setDelta').textContent='';}
 }
 $('#exSelect').onchange=()=>{
   $('#exKey').value='';$('#exSecret').value='';
   try{localStorage.setItem('tj_selected_broker',$('#exSelect').value);}catch{}
-  exchangeNote();
+  exchangeNote();exchangeStatus();
 };
 $('#exSave').onclick=async()=>{
   const exchange=$('#exSelect').value,key=$('#exKey').value.trim(),secret=$('#exSecret').value.trim(),button=$('#exSave');
-  if(!EX_PULL[exchange]){toast('Use CSV import for this broker');return;}
+  if(exchange==='other'){toast('Pick your broker first');return;}
   if(!key||!secret){toast('Enter both API key and secret');return;}
   button.disabled=true;
   try{const response=await fetch('/api/exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exchange,key,secret})});const result=await response.json().catch(()=>null);if(!response.ok)throw Error(result?.error||'Could not save broker credentials. Please try again.');toast('Credentials saved ✓');await renderExchange();}

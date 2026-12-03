@@ -1659,5 +1659,8 @@
   "Day details": "当日详情",
   "Add Journal": "添加日志",
   "TradeDesk home": "TradeDesk 首页",
-  "Breakeven": "保本"
+  "Breakeven": "保本",
+  "Pick your broker above to add its API key, or import trades from a CSV file.": "在上方选择你的券商以添加其 API 密钥，或从 CSV 文件导入交易。",
+  "Pick your broker first": "请先选择你的券商",
+  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "请使用只读 API 密钥。它现在会被安全保存；{value1} 的自动同步即将推出。在此之前，请从交易页面导入 CSV。"
 }

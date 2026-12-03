@@ -1659,5 +1659,8 @@
   "Day details": "Detalles del día",
   "Add Journal": "Agregar diario",
   "TradeDesk home": "Inicio de TradeDesk",
-  "Breakeven": "Punto de equilibrio"
+  "Breakeven": "Punto de equilibrio",
+  "Pick your broker above to add its API key, or import trades from a CSV file.": "Elige tu bróker arriba para añadir su clave API, o importa operaciones desde un archivo CSV.",
+  "Pick your broker first": "Elige primero tu bróker",
+  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "Usa una clave API de solo lectura. Se guarda de forma segura ahora; la sincronización automática para {value1} llegará pronto. Mientras tanto, importa un CSV desde la página Operaciones."
 }

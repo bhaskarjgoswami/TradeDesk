@@ -19,9 +19,21 @@ DELTA_BASE = "https://api.india.delta.exchange"
 
 # ── Exchange key CRUD ────────────────────────────────────
 
-# Exchanges whose credentials we accept (mirrors the frontend selector).
-# Only exchanges with a working fills sync: storing secrets we never use is pure liability.
-SUPPORTED_EXCHANGES = {"delta"}
+# Brokers whose credentials we accept (mirrors the frontend selector, minus "Other").
+# Only Delta has a working fills sync today; the others are stored encrypted and the
+# Integrations page tells the user that auto-sync for them is coming soon.
+SYNC_EXCHANGES = {"delta"}
+SUPPORTED_EXCHANGES = {
+    "delta",
+    # Indian brokers
+    "zerodha", "upstox", "angel_one", "groww", "dhan", "5paisa", "icici_direct",
+    "hdfc_securities", "kotak_neo", "motilal_oswal",
+    # Forex brokers
+    "ic_markets", "pepperstone", "oanda", "fxcm", "ig", "exness", "xm", "fxtm", "eightcap", "avatrade",
+    # Crypto exchanges
+    "binance", "bybit", "coinbase", "okx", "kraken", "kucoin", "bitget", "mexc", "gate",
+    "crypto_com", "coindcx", "coinswitch",
+}
 
 
 def _norm_exchange(name: str) -> str:
