@@ -1663,5 +1663,7 @@
   "Breakeven": "Break-even",
   "Pick your broker above to add its API key, or import trades from a CSV file.": "Wähle oben deinen Broker, um seinen API-Schlüssel hinzuzufügen, oder importiere Trades aus einer CSV-Datei.",
   "Pick your broker first": "Wähle zuerst deinen Broker",
-  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "Verwende einen schreibgeschützten API-Schlüssel. Er wird jetzt sicher gespeichert; die automatische Synchronisierung für {value1} kommt bald. Importiere bis dahin eine CSV über die Seite Trades."
+  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "Verwende einen schreibgeschützten API-Schlüssel. Er wird jetzt sicher gespeichert; die automatische Synchronisierung für {value1} kommt bald. Importiere bis dahin eine CSV über die Seite Trades.",
+  "Sync broker": "Broker synchronisieren",
+  "Syncing…": "Synchronisiere…"
 }

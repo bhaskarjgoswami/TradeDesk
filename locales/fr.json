@@ -1663,5 +1663,7 @@
   "Breakeven": "Seuil de rentabilité",
   "Pick your broker above to add its API key, or import trades from a CSV file.": "Choisissez votre courtier ci-dessus pour ajouter sa clé API, ou importez des trades depuis un fichier CSV.",
   "Pick your broker first": "Choisissez d’abord votre courtier",
-  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "Utilisez une clé API en lecture seule. Elle est enregistrée en toute sécurité ; la synchronisation automatique pour {value1} arrive bientôt. En attendant, importez un CSV depuis la page Trades."
+  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "Utilisez une clé API en lecture seule. Elle est enregistrée en toute sécurité ; la synchronisation automatique pour {value1} arrive bientôt. En attendant, importez un CSV depuis la page Trades.",
+  "Sync broker": "Synchroniser le courtier",
+  "Syncing…": "Synchronisation…"
 }

@@ -1663,5 +1663,7 @@
   "Breakeven": "التعادل",
   "Pick your broker above to add its API key, or import trades from a CSV file.": "اختر وسيطك أعلاه لإضافة مفتاح API، أو استورد الصفقات من ملف CSV.",
   "Pick your broker first": "اختر وسيطك أولاً",
-  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "استخدم مفتاح API للقراءة فقط. يتم حفظه بأمان الآن؛ المزامنة التلقائية لـ {value1} قادمة قريبًا. حتى ذلك الحين، استورد ملف CSV من صفحة الصفقات."
+  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "استخدم مفتاح API للقراءة فقط. يتم حفظه بأمان الآن؛ المزامنة التلقائية لـ {value1} قادمة قريبًا. حتى ذلك الحين، استورد ملف CSV من صفحة الصفقات.",
+  "Sync broker": "مزامنة الوسيط",
+  "Syncing…": "جارٍ المزامنة…"
 }

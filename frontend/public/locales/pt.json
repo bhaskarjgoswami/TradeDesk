@@ -1663,5 +1663,7 @@
   "Breakeven": "Empate",
   "Pick your broker above to add its API key, or import trades from a CSV file.": "Escolha sua corretora acima para adicionar a chave API, ou importe operações de um arquivo CSV.",
   "Pick your broker first": "Escolha sua corretora primeiro",
-  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "Use uma chave API somente leitura. Ela é salva com segurança agora; a sincronização automática para {value1} chega em breve. Até lá, importe um CSV pela página Operações."
+  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "Use uma chave API somente leitura. Ela é salva com segurança agora; a sincronização automática para {value1} chega em breve. Até lá, importe um CSV pela página Operações.",
+  "Sync broker": "Sincronizar corretora",
+  "Syncing…": "Sincronizando…"
 }

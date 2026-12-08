@@ -1663,5 +1663,7 @@
   "Breakeven": "ब्रेकईवन",
   "Pick your broker above to add its API key, or import trades from a CSV file.": "API कुंजी जोड़ने के लिए ऊपर अपना ब्रोकर चुनें, या CSV फ़ाइल से ट्रेड आयात करें।",
   "Pick your broker first": "पहले अपना ब्रोकर चुनें",
-  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "केवल-पढ़ने वाली API कुंजी का उपयोग करें। यह अभी सुरक्षित रूप से सहेजी जाती है; {value1} के लिए ऑटो-सिंक जल्द आ रहा है। तब तक, ट्रेड पेज से CSV आयात करें।"
+  "Use a read-only API key. It is saved securely now; auto-sync for {value1} is coming soon. Until then, import a CSV from the Trades page.": "केवल-पढ़ने वाली API कुंजी का उपयोग करें। यह अभी सुरक्षित रूप से सहेजी जाती है; {value1} के लिए ऑटो-सिंक जल्द आ रहा है। तब तक, ट्रेड पेज से CSV आयात करें।",
+  "Sync broker": "ब्रोकर सिंक करें",
+  "Syncing…": "सिंक हो रहा है…"
 }
