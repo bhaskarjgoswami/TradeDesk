@@ -46,6 +46,10 @@ button:disabled{opacity:.45;cursor:default}.ws-hide,[hidden]{display:none!import
 .cal-hist-plot{position:relative;display:flex;align-items:flex-end;gap:2px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 2px}.cal-grid-line{position:absolute;left:0;right:0;border-top:1px dashed var(--line);opacity:.7}
 .cal-hist-col{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;outline:none}.cal-hist-col b{display:block;width:70%;max-width:44px;background:var(--accent);border-radius:4px 4px 0 0;min-height:0}
 .cal-hist-col:hover b,.cal-hist-col:focus-visible b{filter:brightness(1.12)}.cal-hist-col:hover::after,.cal-hist-col:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--txt);color:var(--panel);font-size:11px;padding:4px 8px;border-radius:5px;z-index:2;pointer-events:none}
+.cal-hist-col:hover::after,.cal-hist-col:focus-visible::after{bottom:calc(var(--h,100%) + 6px)}
+.cal-hist-col.hi:hover::after,.cal-hist-col.hi:focus-visible::after{bottom:auto;top:calc(100% - var(--h) + 6px);background:#fff;color:#171717;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.cal-hist-col:first-of-type:hover::after,.cal-hist-col:first-of-type:focus-visible::after{left:0;transform:none}
+.cal-hist-col:last-child:hover::after,.cal-hist-col:last-child:focus-visible::after{left:auto;right:0;transform:none}
 .cal-hist-x{grid-column:2;display:flex;gap:2px;padding:6px 2px 0}.cal-hist-x span{flex:1;text-align:center;font-size:10px;color:var(--mut);white-space:nowrap}
 .cal-stats{font-size:12px}.cal-stat{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.cal-stat span{color:var(--mut)}.cal-stat.lead span{color:var(--txt);font-weight:600}.cal-wl{text-align:right;color:var(--mut);font-size:11px;padding-top:8px}
 @media(max-width:700px){.cal-head{flex-direction:column;align-items:flex-start}.cal-day{min-height:58px;padding:5px}.cal-count{font-size:9px}.cal-val{font-size:10px;overflow-wrap:anywhere}.cal-num{top:4px;right:5px;font-size:10px}.cal-today{padding:1px 4px}.cal-summary{grid-template-columns:1fr}.cal-week,.cal-grid{gap:2px}}
@@ -1182,3 +1186,11 @@ a.tb-brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 html:not([data-book]) .cal-seg-title{display:none!important}
 .cal-side-actions{display:none}
 .cal-dayhead{display:none}
+/* Journal spread: labelled "Sync broker" button beside Import / Add trade (only when broker keys are saved) */
+.btn.cal-sync-btn{display:inline-flex;align-items:center;gap:7px}
+.btn.cal-sync-btn[hidden]{display:none!important}
+.btn.cal-sync-btn::before{content:"";width:15px;height:15px;flex-shrink:0;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn.cal-sync-btn.busy::before{animation:cal-spin .9s linear infinite}
+@media(prefers-reduced-motion:reduce){.btn.cal-sync-btn.busy::before{animation:none}}
